@@ -118,25 +118,25 @@
 
     <!-- GAME JAVASCRIPT -->
 
-    <script>
+<script>
+const startButton = document.getElementById("start-button");
+const gameDisplay = document.getElementById("game-display");
 
-        // LEARNING TASK:
-        // Write your own game-start logic here.
-        // Later, develop the sound and echo mechanics.
+startButton.addEventListener("click", function () {
 
-        const startButton =
-            document.getElementById("start-button");
+    gameDisplay.innerHTML = `
+        <h3>LEVEL 1: THE FIRST ECHO</h3>
+        <p>The valley is listening...</p>
+        <p>Find the hidden sound and bring it back.</p>
+        <p>🎵 Your first challenge is ready!</p>
+    `;
 
-        const gameDisplay =
-            document.getElementById("game-display");
+    startButton.textContent = "Level Started!";
+    startButton.disabled = true;
 
-        startButton.addEventListener
-            ("click", function() 
-             {
-    gameDisplay.textContent = "Welcome to the Silent Valley! Your first echo awaits.";
 });
+</script>
 
-    </script>
 
 </body>
 </html>
