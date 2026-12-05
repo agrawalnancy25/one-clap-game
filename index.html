@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +11,6 @@
 
 :root {
   --bg:#070b18;
-  --panel:#10182b;
   --cyan:#53e6ff;
   --blue:#668cff;
   --violet:#a77bff;
@@ -20,554 +18,134 @@
   --muted:#8995b3;
   --red:#ff657e;
 }
-
-* { box-sizing:border-box; margin:0; padding:0; }
-
-body {
-  min-height:100vh;
-  color:var(--white);
-  background:
-    radial-gradient(ellipse at 50% 0%,#17254a 0%,transparent 48%),
-    radial-gradient(ellipse at 100% 100%,#151333 0%,transparent 40%),
-    var(--bg);
-  font-family:Inter,Arial,sans-serif;
-  overflow-x:hidden;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;color:var(--white);
+  background:radial-gradient(ellipse at 50% 0%,#17254a 0%,transparent 48%),
+  radial-gradient(ellipse at 100% 100%,#151333 0%,transparent 40%),var(--bg);
+  font-family:Inter,Arial,sans-serif;overflow-x:hidden
 }
-
-body::before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.22;
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
   background-image:radial-gradient(#8da8ff 1px,transparent 1px);
-  background-size:34px 34px;
-  mask-image:linear-gradient(to bottom,black,transparent);
+  background-size:34px 34px
 }
-
-button { font:inherit; cursor:pointer; }
-
-.app {
-  width:min(100%,520px);
-  margin:auto;
-  padding:24px 18px 40px;
-  position:relative;
-  z-index:1;
+button{font:inherit;cursor:pointer}
+.app{width:min(100%,520px);margin:auto;padding:24px 18px 40px;position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:900;letter-spacing:2px}
+.brand-icon{
+  width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+  color:#07111e;background:linear-gradient(135deg,var(--cyan),var(--blue));
+  box-shadow:0 0 22px #53e6ff55;font-size:20px
 }
-
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:30px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:18px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.brand-icon {
-  width:36px;
-  height:36px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  color:#07111e;
-  background:linear-gradient(135deg,var(--cyan),var(--blue));
-  box-shadow:0 0 22px #53e6ff55;
-  font-size:20px;
-}
-
-.status {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  color:#9ba8c5;
-  font-size:10px;
-  letter-spacing:1px;
-  font-weight:700;
-}
-
-.status-dot {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#65718c;
-}
-
-.status-dot.live {
-  background:#53e6ff;
-  box-shadow:0 0 12px #53e6ff;
-}
-
-.hero { text-align:center; margin-bottom:25px; }
-
-.eyebrow {
-  color:var(--cyan);
-  font-size:10px;
-  letter-spacing:4px;
-  font-weight:800;
-  margin-bottom:12px;
-}
-
-h1 {
-  font-size:clamp(38px,11vw,58px);
-  font-weight:900;
-  letter-spacing:-3px;
-  line-height:1;
+.status{display:flex;align-items:center;gap:7px;color:#9ba8c5;font-size:10px;letter-spacing:1px;font-weight:700}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#65718c}
+.status-dot.live{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.hero{text-align:center;margin-bottom:25px}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:4px;font-weight:800;margin-bottom:12px}
+h1{
+  font-size:clamp(38px,11vw,58px);font-weight:900;letter-spacing:-3px;line-height:1;
   background:linear-gradient(110deg,#fff 20%,#72eaff 55%,#a58bff);
-  -webkit-background-clip:text;
-  color:transparent;
+  -webkit-background-clip:text;color:transparent
 }
-
-.subtitle {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:12px;
-  line-height:1.6;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
-  margin-bottom:19px;
-}
-
-.stat {
-  background:#111a2eaa;
-  border:1px solid #ffffff12;
-  border-radius:15px;
-  padding:13px 8px;
-  text-align:center;
-}
-
-.stat small {
-  color:var(--muted);
-  display:block;
-  font-size:9px;
-  letter-spacing:1.5px;
-  font-weight:700;
-  margin-bottom:7px;
-}
-
-.stat strong {
-  font-size:22px;
-  font-weight:800;
-}
-
-.stat strong.cyan { color:var(--cyan); }
-.stat strong.violet { color:var(--violet); }
-
-.game-card {
-  border:1px solid #7f9cff26;
-  border-radius:25px;
-  padding:20px 17px;
+.subtitle{color:var(--muted);font-size:12px;margin-top:12px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:19px}
+.stat{background:#111a2eaa;border:1px solid #ffffff12;border-radius:15px;padding:13px 8px;text-align:center}
+.stat small{color:var(--muted);display:block;font-size:9px;letter-spacing:1.5px;font-weight:700;margin-bottom:7px}
+.stat strong{font-size:22px;font-weight:800}
+.cyan{color:var(--cyan)}.violet{color:var(--violet)}
+.game-card{
+  border:1px solid #7f9cff26;border-radius:25px;padding:20px 17px;
   background:linear-gradient(145deg,#14203aee,#0d1428f2);
-  box-shadow:0 18px 60px #0007,inset 0 1px #ffffff12;
+  box-shadow:0 18px 60px #0007,inset 0 1px #ffffff12
 }
-
-.card-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:14px;
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card-label{font-size:10px;color:var(--muted);letter-spacing:2px;font-weight:800}
+.level-pill{font-size:10px;font-weight:800;color:var(--cyan);border:1px solid #53e6ff44;background:#53e6ff0d;border-radius:30px;padding:7px 11px}
+.visualizer{
+  height:210px;position:relative;display:grid;place-items:center;overflow:hidden;
+  border-radius:20px;background:radial-gradient(circle,#182b4b 0%,#101a30 42%,#0d1528 75%);
+  border:1px solid #ffffff0b
 }
-
-.card-label {
-  font-size:10px;
-  color:var(--muted);
-  letter-spacing:2px;
-  font-weight:800;
-}
-
-.level-pill {
-  font-size:10px;
-  font-weight:800;
-  color:var(--cyan);
-  border:1px solid #53e6ff44;
-  background:#53e6ff0d;
-  border-radius:30px;
-  padding:7px 11px;
-}
-
-.visualizer {
-  height:210px;
-  position:relative;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  border-radius:20px;
-  background:radial-gradient(circle,#182b4b 0%,#101a30 42%,#0d1528 75%);
-  border:1px solid #ffffff0b;
-}
-
-.orbit {
-  position:absolute;
-  width:155px;
-  height:155px;
-  border:1px solid #53e6ff26;
-  border-radius:50%;
-}
-
-.orbit.two {
-  width:190px;
-  height:190px;
-  border-color:#a77bff22;
-}
-
-.orbit.three {
-  width:225px;
-  height:225px;
-  border-color:#668cff19;
-}
-
-.core {
-  position:relative;
-  width:104px;
-  height:104px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
+.orbit{position:absolute;width:155px;height:155px;border:1px solid #53e6ff26;border-radius:50%}
+.orbit.two{width:190px;height:190px;border-color:#a77bff22}
+.orbit.three{width:225px;height:225px;border-color:#668cff19}
+.core{
+  position:relative;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#254d70,#142543 65%,#10182b);
-  border:1px solid #66eaff88;
-  box-shadow:0 0 30px #53e6ff35,inset 0 0 25px #53e6ff1a;
-  transition:.2s;
-  z-index:2;
+  border:1px solid #66eaff88;box-shadow:0 0 30px #53e6ff35,inset 0 0 25px #53e6ff1a;
+  transition:.2s;z-index:2
 }
-
-.core span { font-size:34px; }
-
-.visualizer.active .core {
-  transform:scale(1.08);
-  box-shadow:0 0 55px #53e6ff88,inset 0 0 35px #53e6ff44;
-  border-color:var(--cyan);
+.core span{font-size:34px}
+.visualizer.active .core{transform:scale(1.08);box-shadow:0 0 55px #53e6ff88,inset 0 0 35px #53e6ff44;border-color:var(--cyan)}
+.visualizer.active .orbit{animation:orbitPulse .8s ease-out}
+.visualizer.active .orbit.two{animation-delay:.1s}
+.visualizer.active .orbit.three{animation-delay:.2s}
+@keyframes orbitPulse{0%{transform:scale(.82);opacity:.9}100%{transform:scale(1.12);opacity:0}}
+.wave{position:absolute;bottom:18px;display:flex;align-items:center;justify-content:center;gap:4px;height:25px}
+.wave i{width:3px;height:5px;border-radius:5px;background:var(--cyan);opacity:.5}
+.visualizer.active .wave i{animation:wave .4s ease-in-out infinite alternate}
+.wave i:nth-child(2n){animation-delay:.12s}.wave i:nth-child(3n){animation-delay:.2s}
+@keyframes wave{to{height:23px;opacity:1}}
+.message{text-align:center;min-height:45px;padding-top:15px;font-size:13px;font-weight:700}
+.message span{color:var(--cyan)}
+.timeline{display:flex;gap:7px;margin:13px 0 19px}
+.beat{flex:1;height:6px;border-radius:10px;background:#28334c;transition:.2s}
+.beat.done{background:var(--cyan);box-shadow:0 0 10px #53e6ff77}
+.beat.missed{background:var(--red)}
+.difficulty{margin:20px 0 17px}
+.section-heading{font-size:10px;color:var(--muted);letter-spacing:1.7px;font-weight:800;margin-bottom:10px}
+.difficulty-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.diff-btn,.mode-btn{
+  border:1px solid #ffffff18;background:#ffffff06;color:#9ba8c5;
+  padding:12px 5px;border-radius:12px;font-size:11px;font-weight:800
 }
-
-.visualizer.active .orbit {
-  animation:orbitPulse 1s ease-out infinite;
-}
-
-.visualizer.active .orbit.two { animation-delay:.2s; }
-.visualizer.active .orbit.three { animation-delay:.4s; }
-
-@keyframes orbitPulse {
-  0% { transform:scale(.82); opacity:.9; }
-  100% { transform:scale(1.12); opacity:0; }
-}
-
-.wave {
-  position:absolute;
-  bottom:18px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  height:25px;
-}
-
-.wave i {
-  width:3px;
-  height:5px;
-  border-radius:5px;
-  background:var(--cyan);
-  opacity:.5;
-}
-
-.visualizer.active .wave i {
-  animation:wave .55s ease-in-out infinite alternate;
-}
-
-.wave i:nth-child(2n) { animation-delay:.12s; }
-.wave i:nth-child(3n) { animation-delay:.25s; }
-
-@keyframes wave {
-  to { height:23px; opacity:1; }
-}
-
-.message {
-  text-align:center;
-  min-height:45px;
-  padding-top:15px;
-  font-size:13px;
-  font-weight:700;
-}
-
-.message span { color:var(--cyan); }
-
-.timeline {
-  display:flex;
-  gap:7px;
-  margin:13px 0 19px;
-}
-
-.beat {
-  flex:1;
-  height:6px;
-  border-radius:10px;
-  background:#28334c;
-  transition:.2s;
-}
-
-.beat.done { background:var(--cyan); box-shadow:0 0 10px #53e6ff77; }
-.beat.missed { background:var(--red); }
-
-.difficulty {
-  margin:20px 0 17px;
-}
-
-.section-heading {
-  font-size:10px;
-  color:var(--muted);
-  letter-spacing:1.7px;
-  font-weight:800;
-  margin-bottom:10px;
-}
-
-.difficulty-options {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
-
-.diff-btn {
-  border:1px solid #ffffff18;
-  background:#ffffff06;
-  color:#9ba8c5;
-  padding:12px 5px;
-  border-radius:12px;
-  font-size:11px;
-  font-weight:800;
-}
-
-.diff-btn.selected {
-  color:var(--cyan);
-  border-color:#53e6ff88;
-  background:#53e6ff12;
-  box-shadow:inset 0 0 15px #53e6ff0b;
-}
-
-.mode-row {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin:18px 0;
-}
-
-.mode-btn {
-  flex:1;
-  border:1px solid #ffffff18;
-  border-radius:12px;
-  padding:11px 5px;
-  color:#9ba8c5;
-  background:#ffffff06;
-  font-size:11px;
-  font-weight:800;
-}
-
-.mode-btn.selected {
-  color:var(--violet);
-  border-color:#a77bff88;
-  background:#a77bff12;
-}
-
-.primary-btn {
-  width:100%;
-  border:0;
-  border-radius:14px;
-  padding:16px;
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:1.4px;
-  color:#06101c;
+.diff-btn.selected{color:var(--cyan);border-color:#53e6ff88;background:#53e6ff12}
+.mode-row{display:flex;gap:10px;margin:18px 0}
+.mode-btn{flex:1}
+.mode-btn.selected{color:var(--violet);border-color:#a77bff88;background:#a77bff12}
+.primary-btn{
+  width:100%;border:0;border-radius:14px;padding:16px;font-size:13px;font-weight:900;
+  letter-spacing:1.4px;color:#06101c;
   background:linear-gradient(100deg,#53e6ff,#7d9aff 60%,#a77bff);
-  box-shadow:0 8px 28px #53e6ff25;
-  transition:.2s;
+  box-shadow:0 8px 28px #53e6ff25
 }
-
-.primary-btn:active { transform:scale(.98); }
-
-.primary-btn:disabled {
-  opacity:.45;
-  cursor:not-allowed;
+.primary-btn:disabled{opacity:.45;cursor:not-allowed}
+.tap-btn{
+  width:100%;height:64px;border:1px solid #53e6ff66;border-radius:15px;
+  background:#53e6ff12;color:var(--cyan);font-size:14px;font-weight:900;
+  letter-spacing:2px;margin-top:10px;display:none;touch-action:manipulation
 }
-
-.tap-btn {
-  width:100%;
-  height:64px;
-  border:1px solid #53e6ff66;
-  border-radius:15px;
-  background:#53e6ff12;
-  color:var(--cyan);
-  font-size:14px;
-  font-weight:900;
-  letter-spacing:2px;
-  margin-top:10px;
-  display:none;
-  touch-action:manipulation;
-}
-
-.tap-btn:active { background:#53e6ff30; transform:scale(.98); }
-
-.mic-panel {
-  margin-top:17px;
-  border:1px solid #ffffff12;
-  border-radius:13px;
-  background:#080f20aa;
-  padding:12px;
-}
-
-.mic-top {
-  display:flex;
-  justify-content:space-between;
-  font-size:10px;
-  color:var(--muted);
-  margin-bottom:9px;
-}
-
-.mic-track {
-  height:5px;
-  background:#26334b;
-  border-radius:10px;
-  overflow:hidden;
-}
-
-.mic-fill {
-  height:100%;
-  width:0%;
-  border-radius:10px;
-  background:linear-gradient(90deg,var(--blue),var(--cyan));
-  transition:width .06s;
-}
-
-.bottom-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-top:17px;
-}
-
-.info-card {
-  border:1px solid #ffffff12;
-  background:#10182b99;
-  border-radius:14px;
-  padding:13px;
-}
-
-.info-card small {
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1.3px;
-  font-weight:800;
-}
-
-.info-card strong {
-  display:block;
-  font-size:17px;
-  margin-top:7px;
-}
-
-.leaderboard {
-  margin-top:20px;
-  padding:17px;
-  background:#10182b99;
-  border:1px solid #ffffff12;
-  border-radius:17px;
-}
-
-.leaderboard h3 {
-  font-size:11px;
-  letter-spacing:1.5px;
-  margin-bottom:12px;
-}
-
-.leader-row {
-  display:flex;
-  justify-content:space-between;
-  padding:9px 0;
-  border-top:1px solid #ffffff0b;
-  color:#b8c3dc;
-  font-size:11px;
-}
-
-.leader-row b { color:var(--cyan); }
-
-footer {
-  text-align:center;
-  color:#65718c;
-  font-size:9px;
-  letter-spacing:2px;
-  margin-top:25px;
-}
-
-.overlay {
-  position:fixed;
-  inset:0;
-  background:#050916dd;
-  backdrop-filter:blur(12px);
-  z-index:10;
-  display:none;
-  place-items:center;
-  padding:20px;
-}
-
-.overlay.show { display:grid; }
-
-.result-box {
-  width:min(100%,360px);
-  border:1px solid #53e6ff55;
-  border-radius:23px;
-  padding:27px 22px;
-  text-align:center;
-  background:linear-gradient(145deg,#182541,#0d1428);
-  box-shadow:0 0 70px #53e6ff22;
-}
-
-.result-box h2 {
-  font-size:26px;
-  margin-bottom:9px;
-}
-
-.result-box p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-  margin-bottom:18px;
-}
-
-.final-score {
-  font-size:48px;
-  font-weight:900;
-  color:var(--cyan);
-  margin:15px 0;
-}
-
-@media(max-width:360px) {
-  .app { padding:18px 12px 30px; }
-  .visualizer { height:190px; }
-  .stat strong { font-size:19px; }
-}
+.tap-btn:active{background:#53e6ff30;transform:scale(.98)}
+.mic-panel{margin-top:17px;border:1px solid #ffffff12;border-radius:13px;background:#080f20aa;padding:12px}
+.mic-top{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:9px}
+.mic-track{height:5px;background:#26334b;border-radius:10px;overflow:hidden}
+.mic-fill{height:100%;width:0%;border-radius:10px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .06s}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+.info-card{border:1px solid #ffffff12;background:#10182b99;border-radius:14px;padding:13px}
+.info-card small{color:var(--muted);font-size:9px;letter-spacing:1.3px;font-weight:800}
+.info-card strong{display:block;font-size:17px;margin-top:7px}
+.leaderboard{margin-top:20px;padding:17px;background:#10182b99;border:1px solid #ffffff12;border-radius:17px}
+.leaderboard h3{font-size:11px;letter-spacing:1.5px;margin-bottom:12px}
+.leader-row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #ffffff0b;color:#b8c3dc;font-size:11px}
+.leader-row b{color:var(--cyan)}
+footer{text-align:center;color:#65718c;font-size:9px;letter-spacing:2px;margin-top:25px}
+.overlay{position:fixed;inset:0;background:#050916dd;backdrop-filter:blur(12px);z-index:10;display:none;place-items:center;padding:20px}
+.overlay.show{display:grid}
+.result-box{width:min(100%,360px);border:1px solid #53e6ff55;border-radius:23px;padding:27px 22px;text-align:center;background:linear-gradient(145deg,#182541,#0d1428);box-shadow:0 0 70px #53e6ff22}
+.result-box h2{font-size:26px;margin-bottom:9px}
+.result-box p{color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:18px}
+.final-score{font-size:48px;font-weight:900;color:var(--cyan);margin:15px 0}
+@media(max-width:360px){.app{padding:18px 12px 30px}.visualizer{height:190px}.stat strong{font-size:19px}}
 </style>
 </head>
 
 <body>
 <div class="app">
-
 <header>
-  <div class="brand">
-    <div class="brand-icon">◉</div>
-    ONE CLAP
-  </div>
-  <div class="status">
-    <span class="status-dot" id="statusDot"></span>
-    <span id="statusText">SYSTEM READY</span>
-  </div>
+  <div class="brand"><div class="brand-icon">◉</div>ONE CLAP</div>
+  <div class="status"><span class="status-dot" id="statusDot"></span><span id="statusText">SYSTEM READY</span></div>
 </header>
 
 <section class="hero">
@@ -577,18 +155,9 @@ footer {
 </section>
 
 <section class="stats">
-  <div class="stat">
-    <small>SCORE</small>
-    <strong class="cyan" id="score">0000</strong>
-  </div>
-  <div class="stat">
-    <small>COMBO</small>
-    <strong class="violet" id="combo">0x</strong>
-  </div>
-  <div class="stat">
-    <small>LIVES</small>
-    <strong id="lives">♥ ♥ ♥</strong>
-  </div>
+  <div class="stat"><small>SCORE</small><strong class="cyan" id="score">0000</strong></div>
+  <div class="stat"><small>COMBO</small><strong class="violet" id="combo">0x</strong></div>
+  <div class="stat"><small>LIVES</small><strong id="lives">♥ ♥ ♥</strong></div>
 </section>
 
 <section class="game-card">
@@ -596,24 +165,14 @@ footer {
     <span class="card-label">RHYTHM ENGINE</span>
     <span class="level-pill" id="level">LEVEL 01</span>
   </div>
-
   <div class="visualizer" id="visualizer">
-    <div class="orbit"></div>
-    <div class="orbit two"></div>
-    <div class="orbit three"></div>
+    <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
     <div class="core"><span id="coreIcon">◉</span></div>
     <div class="wave" id="wave"></div>
   </div>
-
-  <div class="message" id="message">
-    Ready to test your <span>rhythm?</span>
-  </div>
-
+  <div class="message" id="message">Ready to test your <span>rhythm?</span></div>
   <div class="timeline" id="timeline">
-    <div class="beat"></div>
-    <div class="beat"></div>
-    <div class="beat"></div>
-    <div class="beat"></div>
+    <div class="beat"></div><div class="beat"></div><div class="beat"></div>
   </div>
 
   <div class="difficulty">
@@ -635,32 +194,20 @@ footer {
   <button class="tap-btn" id="tapBtn">TAP / CLAP NOW</button>
 
   <div class="mic-panel">
-    <div class="mic-top">
-      <span>MICROPHONE INPUT</span>
-      <span id="micStatus">NOT CONNECTED</span>
-    </div>
+    <div class="mic-top"><span>MICROPHONE INPUT</span><span id="micStatus">NOT CONNECTED</span></div>
     <div class="mic-track"><div class="mic-fill" id="micFill"></div></div>
   </div>
 </section>
 
 <div class="bottom-grid">
-  <div class="info-card">
-    <small>ACCURACY</small>
-    <strong id="accuracy">100%</strong>
-  </div>
-  <div class="info-card">
-    <small>BEST SCORE</small>
-    <strong id="bestScore">0</strong>
-  </div>
+  <div class="info-card"><small>ACCURACY</small><strong id="accuracy">100%</strong></div>
+  <div class="info-card"><small>BEST SCORE</small><strong id="bestScore">0</strong></div>
 </div>
 
 <section class="leaderboard">
   <h3>🏆 PERSONAL LEADERBOARD</h3>
-  <div id="leaderboardList">
-    <div class="leader-row"><span>No scores yet</span><b>—</b></div>
-  </div>
+  <div id="leaderboardList"></div>
 </section>
-
 <footer>ONE CLAP · RHYTHM IS EVERYTHING</footer>
 </div>
 
@@ -678,420 +225,364 @@ footer {
 <script>
 const $ = id => document.getElementById(id);
 
-let audioContext = null;
-let analyser = null;
-let microphone = null;
-let micStream = null;
-let micFrame = null;
+let audioContext=null, analyser=null, microphone=null, micStream=null, micFrame=null;
+let gameRunning=false, mode="mic", difficulty="easy";
+let score=0, combo=0, lives=3, level=1, totalHits=0, totalAttempts=0;
+let sequence=[], listening=false, roundTimeout=null;
+let responseStart=0, responseEnd=0, lastMicClap=0, lastInput=0;
+let noiseFloor=.008, threshold=.025;
+let currentRoundHits=0;
 
-let gameRunning = false;
-let mode = "mic";
-let difficulty = "easy";
-
-let score = 0;
-let combo = 0;
-let lives = 3;
-let level = 1;
-let totalHits = 0;
-let totalAttempts = 0;
-let sequence = [];
-let beatIndex = 0;
-let roundTimeout = null;
-let lastMicClap = 0;
-let lastInput = 0;
-let responseStart = 0;
-let responseEnd = 0;
-let threshold = 0.025;
-let noiseFloor = 0.008;
-let roundDuration = 2500;
-let listening = false;
-let currentRoundHits = 0;
-let currentRoundAttempts = 0;
-
-const settings = {
-  easy:   { beats:3, bpm:75, tolerance:300 },
-  medium: { beats:4, bpm:105, tolerance:230 },
-  hard:   { beats:5, bpm:135, tolerance:170 }
+const settings={
+  easy:{beats:3,bpm:75,tolerance:300},
+  medium:{beats:4,bpm:105,tolerance:230},
+  hard:{beats:5,bpm:135,tolerance:170}
 };
 
-function makeWave() {
-  $("wave").innerHTML = "";
-  for(let i=0;i<23;i++) {
-    const bar = document.createElement("i");
+function makeWave(){
+  $("wave").innerHTML="";
+  for(let i=0;i<23;i++){
+    const bar=document.createElement("i");
     $("wave").appendChild(bar);
   }
 }
 makeWave();
 
-function updateUI() {
-  $("score").textContent = String(score).padStart(4,"0");
-  $("combo").textContent = combo + "x";
-  $("lives").textContent = "♥ ".repeat(lives).trim() || "—";
-  $("level").textContent = "LEVEL " + String(level).padStart(2,"0");
-  $("accuracy").textContent = totalAttempts
-    ? Math.round(totalHits/totalAttempts*100) + "%"
-    : "100%";
+function updateUI(){
+  $("score").textContent=String(score).padStart(4,"0");
+  $("combo").textContent=combo+"x";
+  $("lives").textContent="♥ ".repeat(lives).trim()||"—";
+  $("level").textContent="LEVEL "+String(level).padStart(2,"0");
+  $("accuracy").textContent=totalAttempts?Math.round(totalHits/totalAttempts*100)+"%":"100%";
 }
 
-function setMessage(text, highlight="") {
-  $("message").innerHTML = highlight
-    ? text + ' <span>' + highlight + '</span>'
-    : text;
+function setMessage(text,highlight=""){
+  $("message").innerHTML=highlight?text+' <span>'+highlight+'</span>':text;
 }
 
-function setStatus(text, live=false) {
-  $("statusText").textContent = text;
+function setStatus(text,live=false){
+  $("statusText").textContent=text;
   $("statusDot").classList.toggle("live",live);
 }
 
-function pulse() {
+function pulse(){
   $("visualizer").classList.add("active");
-  setTimeout(() => $("visualizer").classList.remove("active"),220);
+  setTimeout(()=>$("visualizer").classList.remove("active"),240);
 }
 
-function tone(frequency=440,duration=.1,type="sine",volume=.12) {
-  if(!audioContext) return;
-  const osc = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  osc.type = type;
-  osc.frequency.value = frequency;
-  gain.gain.setValueAtTime(volume,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-  osc.connect(gain);
-  gain.connect(audioContext.destination);
-  osc.start();
-  osc.stop(audioContext.currentTime+duration);
+/* Fuller, louder two-part rhythm sound */
+function playBeat(){
+  if(!audioContext)return;
+  const now=audioContext.currentTime;
+
+  // Low warm percussion thump
+  const kick=audioContext.createOscillator();
+  const kickGain=audioContext.createGain();
+  kick.type="sine";
+  kick.frequency.setValueAtTime(150,now);
+  kick.frequency.exponentialRampToValueAtTime(65,now+.18);
+  kickGain.gain.setValueAtTime(.0001,now);
+  kickGain.gain.linearRampToValueAtTime(.48,now+.012);
+  kickGain.gain.exponentialRampToValueAtTime(.001,now+.22);
+  kick.connect(kickGain);
+  kickGain.connect(audioContext.destination);
+  kick.start(now);
+  kick.stop(now+.23);
+
+  // Crisp upper click to make the beat easy to hear
+  const click=audioContext.createOscillator();
+  const clickGain=audioContext.createGain();
+  click.type="triangle";
+  click.frequency.setValueAtTime(880,now);
+  clickGain.gain.setValueAtTime(.0001,now);
+  clickGain.gain.linearRampToValueAtTime(.16,now+.005);
+  clickGain.gain.exponentialRampToValueAtTime(.001,now+.075);
+  click.connect(clickGain);
+  clickGain.connect(audioContext.destination);
+  click.start(now);
+  click.stop(now+.08);
+
+  pulse();
+  $("coreIcon").textContent="✦";
+  setTimeout(()=>$("coreIcon").textContent="◉",150);
 }
 
-async function setupAudio() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if(!AudioCtx) throw new Error("Audio is not supported in this browser.");
+async function setupAudio(){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)throw new Error("Audio not supported");
+    if(!audioContext)audioContext=new AudioCtx();
+    if(audioContext.state==="suspended")await audioContext.resume();
 
-    if(!audioContext) audioContext = new AudioCtx();
-    if(audioContext.state === "suspended") await audioContext.resume();
+    if(mode==="mic"){
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
+        throw new Error("Microphone needs HTTPS");
 
-    if(mode === "mic") {
-      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error("Microphone requires HTTPS. Open the game using GitHub Pages.");
-      }
-
-      if(!micStream) {
-        micStream = await navigator.mediaDevices.getUserMedia({
-          audio:{
-            echoCancellation:false,
-            noiseSuppression:false,
-            autoGainControl:false
-          }
+      if(!micStream){
+        micStream=await navigator.mediaDevices.getUserMedia({
+          audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}
         });
       }
 
-      if(!analyser) {
-        analyser = audioContext.createAnalyser();
-        analyser.fftSize = 2048;
-        analyser.smoothingTimeConstant = 0.15;
-        microphone = audioContext.createMediaStreamSource(micStream);
+      if(!analyser){
+        analyser=audioContext.createAnalyser();
+        analyser.fftSize=2048;
+        analyser.smoothingTimeConstant=.15;
+        microphone=audioContext.createMediaStreamSource(micStream);
         microphone.connect(analyser);
       }
-
-      $("micStatus").textContent = "CONNECTED";
+      $("micStatus").textContent="CONNECTED";
       setStatus("MIC CONNECTED",true);
       startMicDetection();
     }
     return true;
-  } catch(error) {
+  }catch(error){
     console.error(error);
-    $("micStatus").textContent = "MIC UNAVAILABLE";
-    setStatus("MIC ERROR",false);
-    setMessage("Microphone access failed.", "Check permission");
-    alert("Microphone could not start. Please allow microphone permission in Chrome and open the GitHub Pages HTTPS link. You can also switch to TAP MODE.");
+    $("micStatus").textContent="MIC UNAVAILABLE";
+    setStatus("MIC ERROR");
+    alert("Microphone access failed. Allow microphone permission in Chrome, or use TAP MODE.");
     return false;
   }
 }
 
-function startMicDetection() {
-  if(!analyser || micFrame) return;
+function startMicDetection(){
+  if(!analyser||micFrame)return;
+  const data=new Uint8Array(analyser.fftSize);
 
-  const data = new Uint8Array(analyser.fftSize);
-
-  function detect() {
-    if(!analyser) return;
-
+  function detect(){
+    if(!analyser)return;
     analyser.getByteTimeDomainData(data);
-    let sum = 0;
-    let peak = 0;
-
-    for(let i=0;i<data.length;i++) {
-      const value = (data[i]-128)/128;
-      sum += value*value;
-      peak = Math.max(peak,Math.abs(value));
+    let sum=0,peak=0;
+    for(let i=0;i<data.length;i++){
+      const v=(data[i]-128)/128;
+      sum+=v*v;
+      peak=Math.max(peak,Math.abs(v));
     }
+    const rms=Math.sqrt(sum/data.length);
+    const now=performance.now();
+    $("micFill").style.width=Math.min(100,rms*550)+"%";
 
-    const rms = Math.sqrt(sum/data.length);
-    const now = performance.now();
-
-    $("micFill").style.width = Math.min(100,rms*550) + "%";
-
-    if(gameRunning && mode === "mic" && listening) {
-      const dynamicThreshold = Math.max(threshold,noiseFloor*2.8);
-      if(rms > dynamicThreshold && peak > dynamicThreshold*1.25 &&
-         now-lastMicClap > 250 && now >= responseStart && now <= responseEnd) {
-        lastMicClap = now;
+    if(gameRunning&&mode==="mic"&&listening){
+      const dynamicThreshold=Math.max(threshold,noiseFloor*2.8);
+      if(rms>dynamicThreshold&&peak>dynamicThreshold*1.25&&now-lastMicClap>250&&now>=responseStart&&now<=responseEnd){
+        lastMicClap=now;
         registerClap(now);
-      } else if(rms < dynamicThreshold*.7) {
-        noiseFloor = noiseFloor*.98 + rms*.02;
+      }else if(rms<dynamicThreshold*.7){
+        noiseFloor=noiseFloor*.98+rms*.02;
       }
     }
-
-    micFrame = requestAnimationFrame(detect);
+    micFrame=requestAnimationFrame(detect);
   }
-
-  micFrame = requestAnimationFrame(detect);
+  micFrame=requestAnimationFrame(detect);
 }
 
-function setMode(nextMode) {
-  if(gameRunning) return;
-  mode = nextMode;
+function setMode(next){
+  if(gameRunning)return;
+  mode=next;
   $("micMode").classList.toggle("selected",mode==="mic");
   $("tapMode").classList.toggle("selected",mode==="tap");
-  $("tapBtn").style.display = "none";
-  $("micStatus").textContent = mode==="mic" ? "READY TO CONNECT" : "TAP MODE ACTIVE";
-  setStatus(mode==="mic" ? "SYSTEM READY" : "TAP MODE READY");
+  $("micStatus").textContent=mode==="mic"?"READY TO CONNECT":"TAP MODE ACTIVE";
+  setStatus(mode==="mic"?"SYSTEM READY":"TAP MODE READY");
 }
 
 $("micMode").addEventListener("click",()=>setMode("mic"));
 $("tapMode").addEventListener("click",()=>setMode("tap"));
 
-document.querySelectorAll(".diff-btn").forEach(button=>{
-  button.addEventListener("click",()=>{
-    if(gameRunning) return;
-    difficulty = button.dataset.level;
+document.querySelectorAll(".diff-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    if(gameRunning)return;
+    difficulty=btn.dataset.level;
     document.querySelectorAll(".diff-btn").forEach(b=>b.classList.remove("selected"));
-    button.classList.add("selected");
+    btn.classList.add("selected");
   });
 });
 
-function makeSequence() {
-  const count = settings[difficulty].beats;
-  const beatGap = 60000/settings[difficulty].bpm;
-  sequence = [];
-
-  for(let i=0;i<count;i++) {
-    sequence.push({
-      time: i*beatGap,
-      hit:false
-    });
-  }
-  return beatGap;
+function wait(ms){
+  return new Promise(resolve=>setTimeout(resolve,Math.max(0,ms)));
 }
 
-function drawTimeline() {
-  $("timeline").innerHTML = "";
+function makeSequence(){
+  const count=settings[difficulty].beats;
+  const gap=60000/settings[difficulty].bpm;
+  sequence=Array.from({length:count},()=>({hit:false}));
+  return gap;
+}
+
+function drawTimeline(){
+  $("timeline").innerHTML="";
   sequence.forEach(()=>{
-    const beat = document.createElement("div");
-    beat.className = "beat";
+    const beat=document.createElement("div");
+    beat.className="beat";
     $("timeline").appendChild(beat);
   });
 }
 
-function markBeat(index,missed=false) {
-  const beats = $("timeline").children;
-  if(beats[index]) {
-    beats[index].classList.add(missed ? "missed" : "done");
-  }
+function markBeat(index,missed=false){
+  const beat=$("timeline").children[index];
+  if(beat)beat.classList.add(missed?"missed":"done");
 }
 
-function wait(ms) {
-  return new Promise(resolve=>setTimeout(resolve,ms));
-}
+async function startGame(){
+  if(gameRunning)return;
 
-async function startGame() {
-  if(gameRunning) return;
-
-  if(mode === "mic") {
-    const ready = await setupAudio();
-    if(!ready) return;
-  } else {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if(!audioContext) audioContext = new AudioCtx();
-      if(audioContext.state === "suspended") await audioContext.resume();
-    } catch(e) {
-      console.error(e);
+  if(mode==="mic"){
+    const ready=await setupAudio();
+    if(!ready)return;
+  }else{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(AudioCtx){
+      if(!audioContext)audioContext=new AudioCtx();
+      if(audioContext.state==="suspended")await audioContext.resume();
     }
   }
 
-  score=0;
-  combo=0;
-  lives=3;
-  level=1;
-  totalHits=0;
-  totalAttempts=0;
+  score=0;combo=0;lives=3;level=1;
+  totalHits=0;totalAttempts=0;lastInput=0;
   gameRunning=true;
-  lastInput=0;
   $("startBtn").disabled=true;
   $("startBtn").textContent="GAME IN PROGRESS";
-  $("tapBtn").style.display=mode==="tap" ? "block" : "none";
-  setStatus("GAME LIVE",true);
+  $("tapBtn").style.display=mode==="tap"?"block":"none";
   updateUI();
+  setStatus("GAME LIVE",true);
   nextRound();
 }
 
-async function nextRound() {
-  if(!gameRunning) return;
-
-  if(lives<=0) {
-    endGame();
-    return;
-  }
+async function nextRound(){
+  if(!gameRunning)return;
+  if(lives<=0){endGame();return;}
 
   listening=false;
   $("tapBtn").disabled=true;
 
-  const gap = makeSequence();
+  const gap=makeSequence();
   drawTimeline();
-  currentRoundHits=0;
-  currentRoundAttempts=0;
-
-  setMessage("Listen to the rhythm.", "Get ready");
+  setMessage("Listen to the rhythm.","Get ready");
   $("coreIcon").textContent="◉";
 
   await wait(650);
-  if(!gameRunning) return;
+  if(!gameRunning)return;
 
-  setMessage("Remember the beats.", "Listen!");
+  setMessage("Remember the beats.","Listen!");
 
-  const start = performance.now();
+  const playbackStart=performance.now()+100;
 
-  for(let i=0;i<sequence.length;i++) {
-    if(!gameRunning) return;
-    const beat = sequence[i];
-
-    const delay = Math.max(0,start+beat.time-performance.now());
-    await wait(delay);
-
-    if(!gameRunning) return;
-
-    tone(440,.12,"sine",.14);
-    pulse();
-    $("coreIcon").textContent="✦";
-    await wait(100);
-    $("coreIcon").textContent="◉";
+  // Play every beat at a steady interval
+  for(let i=0;i<sequence.length;i++){
+    const scheduled=playbackStart+i*gap;
+    await wait(scheduled-performance.now());
+    if(!gameRunning)return;
+    playBeat();
   }
 
-  const finalBeat = sequence[sequence.length-1].time;
-  responseStart = performance.now()+250;
-  responseEnd = responseStart + gap + settings[difficulty].tolerance;
-  roundDuration = responseEnd-responseStart;
+  // Give the player a short moment, then listen for the FULL pattern
+  responseStart=playbackStart+(sequence.length-1)*gap+450;
+  responseEnd=responseStart+(sequence.length-1)*gap+settings[difficulty].tolerance+250;
+
+  await wait(responseStart-performance.now());
+  if(!gameRunning)return;
+
   listening=true;
   $("tapBtn").disabled=false;
-
-  setMessage("Your turn!", "CLAP ON THE BEAT");
+  lastInput=0;
+  setMessage("Your turn!","REPEAT THE RHYTHM");
   $("coreIcon").textContent="✦";
 
-  roundTimeout=setTimeout(()=>{
-    if(!gameRunning || !listening) return;
-    finishRound();
-  },Math.max(0,responseEnd-performance.now()));
+  roundTimeout=setTimeout(finishRound,responseEnd-performance.now());
 }
 
-function registerClap(now=performance.now()) {
-  if(!gameRunning || !listening) return;
-  if(now < responseStart || now > responseEnd) return;
-  if(now-lastInput < 180) return;
+function registerClap(now=performance.now()){
+  if(!gameRunning||!listening)return;
+  if(now<responseStart||now>responseEnd||now-lastInput<180)return;
+
+  const gap=60000/settings[difficulty].bpm;
+  const elapsed=now-responseStart;
+  const nearest=Math.round(elapsed/gap);
+
+  if(nearest<0||nearest>=sequence.length)return;
+  if(sequence[nearest].hit)return;
+
+  const target=nearest*gap;
+  const difference=Math.abs(elapsed-target);
+  const tolerance=settings[difficulty].tolerance;
 
   lastInput=now;
-
-  const elapsed = now-responseStart;
-  const gap = 60000/settings[difficulty].bpm;
-  const nearest = Math.round(elapsed/gap);
-  const target = nearest*gap;
-  const difference = Math.abs(elapsed-target);
-  const tolerance = settings[difficulty].tolerance;
-
-  if(nearest < 0 || nearest >= sequence.length) {
-    return;
-  }
-
-  if(sequence[nearest].hit) return;
-
   totalAttempts++;
-  currentRoundAttempts++;
 
-  if(difference <= tolerance) {
+  if(difference<=tolerance){
     sequence[nearest].hit=true;
     totalHits++;
     currentRoundHits++;
     combo++;
-    const points = Math.max(50,Math.round(100*(1-difference/(tolerance*1.5))));
-    score += points + Math.min(combo*5,100);
+
+    const points=Math.max(50,Math.round(100*(1-difference/(tolerance*1.5))));
+    score+=points+Math.min(combo*5,100);
     markBeat(nearest);
-    tone(740,.09,"sine",.1);
-    pulse();
-    setMessage("Perfect rhythm!", "+"+points+" POINTS");
-  } else {
+    playBeat();
+    setMessage("Perfect rhythm!","+"+points+" POINTS");
+  }else{
+    // A badly timed clap counts as a miss for this beat
     sequence[nearest].hit=true;
     combo=0;
     markBeat(nearest,true);
-    setMessage("A little off beat.", "Keep going!");
+    setMessage("A little off beat.","Keep going!");
   }
 
   updateUI();
 }
 
-function finishRound() {
-  if(!gameRunning || !listening) return;
-
+function finishRound(){
+  if(!gameRunning||!listening)return;
   listening=false;
   clearTimeout(roundTimeout);
   $("tapBtn").disabled=true;
 
-  const missed = sequence.filter(beat=>!beat.hit).length;
+  const missed=sequence.filter(b=>!b.hit).length;
+  const failed=missed>0||sequence.some((b,i)=>{
+    const el=$("timeline").children[i];
+    return el&&el.classList.contains("missed");
+  });
 
-  if(missed>0) {
-    lives=Math.max(0,lives-missed);
+  if(failed){
+    // IMPORTANT: One failed round costs exactly ONE life
+    lives=Math.max(0,lives-1);
     combo=0;
+
     sequence.forEach((beat,index)=>{
-      if(!beat.hit) markBeat(index,true);
+      if(!beat.hit)markBeat(index,true);
     });
-    setMessage("Missed "+missed+" beat(s).", "Stay focused!");
-    tone(180,.2,"sine",.1);
-  } else {
+
+    setMessage("Round missed!","1 LIFE LOST");
+  }else{
     score+=50;
     level++;
-    setMessage("Round complete!", "BONUS +50");
-    tone(620,.16,"sine",.12);
+    setMessage("Perfect round!","BONUS +50");
+    playBeat();
   }
 
   updateUI();
 
-  if(lives<=0) {
-    setTimeout(endGame,850);
-  } else {
-    setTimeout(nextRound,1200);
+  if(lives<=0){
+    setTimeout(endGame,900);
+  }else{
+    setTimeout(nextRound,1400);
   }
 }
 
-function endGame() {
+function endGame(){
   gameRunning=false;
   listening=false;
   clearTimeout(roundTimeout);
   $("tapBtn").style.display="none";
   $("startBtn").disabled=false;
   $("startBtn").textContent="PLAY AGAIN →";
-  setStatus("SESSION COMPLETE",false);
+  setStatus("SESSION COMPLETE");
   $("coreIcon").textContent="◉";
 
-  const accuracy = totalAttempts
-    ? Math.round(totalHits/totalAttempts*100)
-    : 0;
-
-  $("resultTitle").textContent = score>1000 ? "INCREDIBLE!" : "NICE TRY!";
-  $("resultText").textContent = score>1000
-    ? "Your rhythm skills are getting stronger."
-    : "Every great player starts somewhere. Try again!";
+  const accuracy=totalAttempts?Math.round(totalHits/totalAttempts*100):0;
+  $("resultTitle").textContent=score>1000?"INCREDIBLE!":"NICE TRY!";
+  $("resultText").textContent="Every great player starts somewhere. Try again!";
   $("finalScore").textContent=score;
-  $("resultStats").textContent="Accuracy: "+accuracy+"%  ·  Level reached: "+level;
+  $("resultStats").textContent="Accuracy: "+accuracy+"% · Level reached: "+level;
 
   saveScore(score);
   updateLeaderboard();
@@ -1099,59 +590,64 @@ function endGame() {
   $("resultOverlay").classList.add("show");
 }
 
-function saveScore(value) {
-  let scores=[];
-  try {
-    scores=JSON.parse(localStorage.getItem("oneClapScores")||"[]");
-  } catch(e) { scores=[]; }
+/* Safe leaderboard: ignores old or malformed saved entries */
+function readScores(){
+  try{
+    const raw=JSON.parse(localStorage.getItem("oneClapScores")||"[]");
+    if(!Array.isArray(raw))return [];
+    return raw.map(item=>{
+      if(typeof item==="number")return {score:item,date:"Previous game"};
+      if(!item||typeof item!=="object")return null;
+      const value=Number(item.score);
+      if(!Number.isFinite(value))return null;
+      return {
+        score:value,
+        date:typeof item.date==="string"?item.date:"Previous game"
+      };
+    }).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,5);
+  }catch(e){return [];}
+}
 
-  scores.push({
-    score:value,
-    date:new Date().toLocaleDateString()
-  });
-
+function saveScore(value){
+  const scores=readScores();
+  scores.push({score:value,date:new Date().toLocaleDateString()});
   scores.sort((a,b)=>b.score-a.score);
-  scores=scores.slice(0,5);
-
-  localStorage.setItem("oneClapScores",JSON.stringify(scores));
+  try{
+    localStorage.setItem("oneClapScores",JSON.stringify(scores.slice(0,5)));
+  }catch(e){console.log("Could not save score",e);}
 }
 
-function getBestScore() {
-  try {
-    const scores=JSON.parse(localStorage.getItem("oneClapScores")||"[]");
-    return scores.length ? scores[0].score : 0;
-  } catch(e) { return 0; }
+function getBestScore(){
+  const scores=readScores();
+  return scores.length?scores[0].score:0;
 }
 
-function updateLeaderboard() {
-  let scores=[];
-  try {
-    scores=JSON.parse(localStorage.getItem("oneClapScores")||"[]");
-  } catch(e) { scores=[]; }
-
+function updateLeaderboard(){
+  const scores=readScores();
   $("leaderboardList").innerHTML="";
 
-  if(!scores.length) {
-    $("leaderboardList").innerHTML=
-      '<div class="leader-row"><span>No scores yet</span><b>—</b></div>';
+  if(!scores.length){
+    $("leaderboardList").innerHTML='<div class="leader-row"><span>No scores yet</span><b>—</b></div>';
     return;
   }
 
   scores.forEach((item,index)=>{
     const row=document.createElement("div");
     row.className="leader-row";
-    row.innerHTML="<span>"+(index+1)+". "+item.date+"</span><b>"+item.score+"</b>";
+    const label=document.createElement("span");
+    const value=document.createElement("b");
+    label.textContent=(index+1)+". "+item.date;
+    value.textContent=item.score;
+    row.append(label,value);
     $("leaderboardList").appendChild(row);
   });
 }
 
 $("startBtn").addEventListener("click",startGame);
-
 $("tapBtn").addEventListener("pointerdown",event=>{
   event.preventDefault();
-  if(mode==="tap") registerClap(performance.now());
+  if(mode==="tap")registerClap(performance.now());
 });
-
 $("againBtn").addEventListener("click",()=>{
   $("resultOverlay").classList.remove("show");
   startGame();
@@ -1163,3 +659,4 @@ updateUI();
 </script>
 </body>
 </html>
+
