@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -125,10 +124,48 @@
         ONE CLAP | Listen. Clap. Discover.
     </footer>
 
-    <!-- GAME JAVASCRIPT -->
+    <!-- GAME JAVASCRIPT --> 
+<script> 
+const canvas = document.getElementById("game-board");
+const ctx = canvas.getContext("2d");
 
+const center = 160;
+const rings = 8;
+const positions = 12;
+const stones = new Set();
+
+function drawBoard() {
+  ctx.clearRect(0, 0, 320, 320);
+
+  for (let r = 1; r <= rings; r++) {
+    ctx.beginPath();
+    ctx.arc(center, center, r * 17, 0, Math.PI * 2);
+    ctx.strokeStyle = "#34445f";
+    ctx.stroke();
+  }
+
+  for (let p = 0; p < positions; p++) {
+    const angle = (p * Math.PI * 2) / positions;
+
+    for (let r = 1; r <= rings; r++) {
+      const x = center + r * 17 * Math.cos(angle);
+      const y = center + r * 17 * Math.sin(angle);
+
+      const key = `${r}-${p}`;
+
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = stones.has(key) ? "#8BE9E5" : "#52617A";
+      ctx.fill();
+    }
+  }
+}
+
+drawBoard();
+</script>      
 <script>
-const startButton = document.getElementById("start-button");
+const startButton = 
+    document.getElementById("start-button");
 const gameDisplay = document.getElementById("game-display");
 
 startButton.addEventListener("click", function () {
