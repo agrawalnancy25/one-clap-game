@@ -1,14 +1,140 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ONE CLAP</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ONE CLAP | Echo Puzzle</title>
+
+    <style>
+        /* BASIC PAGE DESIGN */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #080D19;
+            color: #F5F5F5;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            color: #8BE9E9;
+            font-size: 42px;
+            letter-spacing: 5px;
+        }
+
+        .subtitle {
+            color: #B8C0CC;
+            font-size: 15px;
+        }
+
+        main {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .game-area {
+            min-height: 250px;
+            border: 1px solid #26364D;
+            border-radius: 16px;
+            padding: 25px;
+            background: #101A2B;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 30px;
+            background: #8BE9E9;
+            color: #080D19;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #78869A;
+            font-size: 12px;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>ONE CLAP</h1>
-    <p>A musical echo puzzle adventure.</p>
+    <!-- GAME HEADER -->
+
+    <header>
+        <h1>ONE CLAP</h1>
+        <p class="subtitle">
+            A musical echo puzzle adventure.
+        </p>
+    </header>
+
+    <!-- MAIN GAME AREA -->
+
+    <main>
+
+        <section class="game-area">
+
+            <h2>The Silent Valley</h2>
+
+            <p>
+                Something is waiting to echo back.
+            </p>
+
+            <div id="game-display">
+                Your game world will appear here.
+            </div>
+
+            <button id="start-button">
+                Start Game
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        ONE CLAP | Listen. Clap. Discover.
+    </footer>
+
+    <!-- GAME JAVASCRIPT -->
+
+    <script>
+
+        // LEARNING TASK:
+        // Write your own game-start logic here.
+        // Later, develop the sound and echo mechanics.
+
+        const startButton =
+            document.getElementById("start-button");
+
+        const gameDisplay =
+            document.getElementById("game-display");
+
+        // Your first JavaScript task:
+        // Make the button display a welcome message.
+
+    </script>
 
 </body>
 </html>
+
