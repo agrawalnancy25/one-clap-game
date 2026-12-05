@@ -1,189 +1,393 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONE CLAP | Echo Puzzle</title>
 
-    <title>ONE CLAP | Echo Puzzle</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <style>
-        /* BASIC PAGE DESIGN */
+body {
+    margin: 0;
+    background: #080d19;
+    color: #f1f5ff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+}
 
-        * {
-            box-sizing: border-box;
-        }
+header {
+    padding: 20px 0;
+}
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: #080D19;
-            color: #F5F5F5;
-            font-family: Arial, sans-serif;
-        }
+h1 {
+    color: #8be9e5;
+    letter-spacing: 5px;
+    font-size: 34px;
+}
 
-        header {
-            text-align: center;
-            padding: 40px 20px;
-        }
+.subtitle {
+    color: #aab5c8;
+    font-size: 14px;
+}
 
-        h1 {
-            color: #8BE9E9;
-            font-size: 42px;
-            letter-spacing: 5px;
-        }
+.game-area {
+    max-width: 480px;
+    margin: 25px auto;
+    padding: 24px 15px;
+    background: #141d30;
+    border: 1px solid #263650;
+    border-radius: 18px;
+}
 
-        .subtitle {
-            color: #B8C0CC;
-            font-size: 15px;
-        }
+h2 {
+    margin-top: 5px;
+}
 
-        main {
-            max-width: 600px;
-            margin: auto;
-            padding: 20px;
-            text-align: center;
-        }
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    color: #8be9e5;
+    font-size: 14px;
+}
 
-        .game-area {
-            min-height: 250px;
-            border: 1px solid #26364D;
-            border-radius: 16px;
-            padding: 25px;
-            background: #101A2B;
-        }
+#game-message {
+    min-height: 45px;
+    color: #cbd5e8;
+    line-height: 1.5;
+}
 
-        button {
-            margin-top: 20px;
-            padding: 13px 28px;
-            border: none;
-            border-radius: 30px;
-            background: #8BE9E9;
-            color: #080D19;
-            font-size: 16px;
-            cursor: pointer;
-        }
+canvas {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    background: #0c1425;
+    border-radius: 50%;
+    touch-action: none;
+    margin: 10px auto;
+    display: block;
+}
 
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #78869A;
-            font-size: 12px;
-        }
-    </style>
+button {
+    background: #8be9e5;
+    color: #101827;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 28px;
+    margin: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+
+footer {
+    color: #77869d;
+    font-size: 12px;
+    margin-top: 30px;
+}
+</style>
 </head>
 
 <body>
 
-    <!-- GAME HEADER -->
+<header>
+    <h1>ONE CLAP</h1>
+    <p class="subtitle">Listen. Remember. Repeat.</p>
+</header>
 
-    <header>
-        <h1>ONE CLAP</h1>
-        <p class="subtitle">
-            A musical echo puzzle adventure.
-        </p>
-    </header>
+<main class="game-area">
 
-    <!-- MAIN GAME AREA -->
+    <h2>The Silent Valley</h2>
 
-    <main>
+    <div class="stats">
+        <span>LEVEL: <b id="level">1</b></span>
+        <span>SCORE: <b id="score">0</b></span>
+    </div>
 
-        <section class="game-area">
+    <p id="game-message">
+        The valley is waiting for your echo.
+        Press Start Game to begin.
+    </p>
 
-            <h2>The Silent Valley</h2>
-
-            <p>
-                Something is waiting to echo back.
-            </p>
-
-            <div id="game-display">
-
-    <p id="game-status">Your game world will appear here.</p>
-
-    <canvas
-        id="game-board"
-        width="320"
-        height="320"
-        aria-label="One Clap musical puzzle board">
+    <canvas id="game-board"
+            width="360"
+            height="360">
     </canvas>
 
-            </div>
+    <div>
+        <button id="start-button">Start Game</button>
+        <button id="replay-button" hidden>Replay Pattern</button>
+    </div>
 
-            <button id="start-button">
-                Start Game
-            </button>
+</main>
 
-        </section>
+<footer>
+    ONE CLAP | A Musical Echo Puzzle Adventure
+</footer>
 
-    </main>
-
-    <!-- FOOTER -->
-
-    <footer>
-        ONE CLAP | Listen. Clap. Discover.
-    </footer>
-
-    <!-- GAME JAVASCRIPT --> 
-<script> 
+<script>
 const canvas = document.getElementById("game-board");
 const ctx = canvas.getContext("2d");
 
-const center = 160;
+const startButton = document.getElementById("start-button");
+const replayButton = document.getElementById("replay-button");
+const message = document.getElementById("game-message");
+
+const levelText = document.getElementById("level");
+const scoreText = document.getElementById("score");
+
+const center = 180;
 const rings = 8;
 const positions = 12;
-const stones = new Set();
 
-function drawBoard() {
-  ctx.clearRect(0, 0, 320, 320);
+let level = 1;
+let score = 0;
+let sequence = [];
+let playerStep = 0;
+let activeStone = null;
+let gameStarted = false;
+let acceptingInput = false;
+let audioContext = null;
 
-  for (let r = 1; r <= rings; r++) {
-    ctx.beginPath();
-    ctx.arc(center, center, r * 17, 0, Math.PI * 2);
-    ctx.strokeStyle = "#34445f";
-    ctx.stroke();
-  }
+function getStonePosition(index) {
+    const ring = Math.floor(index / positions) + 1;
+    const position = index % positions;
 
-  for (let p = 0; p < positions; p++) {
-    const angle = (p * Math.PI * 2) / positions;
+    const angle = (position * Math.PI * 2) / positions;
 
-    for (let r = 1; r <= rings; r++) {
-      const x = center + r * 17 * Math.cos(angle);
-      const y = center + r * 17 * Math.sin(angle);
-
-      const key = `${r}-${p}`;
-
-      ctx.beginPath();
-      ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = stones.has(key) ? "#8BE9E5" : "#52617A";
-      ctx.fill();
-    }
-  }
+    return {
+        x: center + ring * 19 * Math.cos(angle),
+        y: center + ring * 19 * Math.sin(angle)
+    };
 }
 
-drawBoard();
-</script>      
-<script>
-const startButton = 
-    document.getElementById("start-button");
-const gameDisplay = document.getElementById("game-display");
+function drawBoard() {
+    ctx.clearRect(0, 0, 360, 360);
 
-startButton.addEventListener("click", function () {
+    for (let r = 1; r <= rings; r++) {
+        ctx.beginPath();
+        ctx.arc(center, center, r * 19, 0, Math.PI * 2);
+        ctx.strokeStyle = "#34445f";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+    }
 
-    gameDisplay.innerHTML = `
-        <h3>LEVEL 1: THE FIRST ECHO</h3>
-        <p>The valley is listening...</p>
-        <p>Find the hidden sound and bring it back.</p>
-        <p>🎵 Your first challenge is ready!</p>
-    `;
+    for (let i = 0; i < rings * positions; i++) {
+        const point = getStonePosition(i);
 
-    startButton.textContent = "Level Started!";
-    startButton.disabled = true;
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, 5, 0, Math.PI * 2);
 
+        ctx.fillStyle =
+            activeStone === i ? "#8be9e5" : "#52617a";
+
+        ctx.fill();
+
+        if (activeStone === i) {
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, 12, 0, Math.PI * 2);
+            ctx.strokeStyle = "#8be9e5";
+            ctx.stroke();
+        }
+    }
+}
+
+function playTone(index) {
+    if (!audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.value = 220 + index * 5;
+
+    gain.gain.setValueAtTime(
+        0.15,
+        audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.4
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.4);
+}
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function createSequence() {
+    const length = Math.min(2 + level, 10);
+
+    sequence = [];
+
+    for (let i = 0; i < length; i++) {
+        sequence.push(
+            Math.floor(Math.random() * rings * positions)
+        );
+    }
+
+    playerStep = 0;
+}
+
+async function showSequence() {
+    acceptingInput = false;
+    replayButton.hidden = true;
+
+    message.textContent = "Listen carefully to the echo...";
+
+    activeStone = null;
+    drawBoard();
+
+    await sleep(700);
+
+    for (const stone of sequence) {
+        activeStone = stone;
+        drawBoard();
+        playTone(stone);
+
+        await sleep(550);
+
+        activeStone = null;
+        drawBoard();
+
+        await sleep(250);
+    }
+
+    message.textContent = "Your turn! Repeat the pattern.";
+    acceptingInput = true;
+    replayButton.hidden = false;
+}
+
+function startGame() {
+    if (!audioContext) {
+        audioContext = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+    }
+
+    audioContext.resume();
+
+    level = 1;
+    score = 0;
+
+    gameStarted = true;
+
+    levelText.textContent = level;
+    scoreText.textContent = score;
+
+    startButton.hidden = true;
+
+    createSequence();
+    showSequence();
+}
+
+function handleTap(event) {
+    if (!acceptingInput || !gameStarted) return;
+
+    const rect = canvas.getBoundingClientRect();
+
+    const scaleX = 360 / rect.width;
+    const scaleY = 360 / rect.height;
+
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
+
+    let nearest = -1;
+    let minDistance = 100;
+
+    for (let i = 0; i < rings * positions; i++) {
+        const point = getStonePosition(i);
+
+        const distance = Math.hypot(
+            x - point.x,
+            y - point.y
+        );
+
+        if (distance < minDistance) {
+            minDistance = distance;
+            nearest = i;
+        }
+    }
+
+    if (nearest === -1 || minDistance > 16) return;
+
+    activeStone = nearest;
+    playTone(nearest);
+    drawBoard();
+
+    setTimeout(() => {
+        activeStone = null;
+        drawBoard();
+    }, 200);
+
+    if (nearest === sequence[playerStep]) {
+        playerStep++;
+
+        if (playerStep === sequence.length) {
+            acceptingInput = false;
+
+            score += level * 10;
+            level++;
+
+            scoreText.textContent = score;
+            levelText.textContent = level;
+
+            message.textContent =
+                "Perfect echo! You unlocked the next level.";
+
+            replayButton.hidden = true;
+
+            setTimeout(() => {
+                createSequence();
+                showSequence();
+            }, 1300);
+        }
+
+    } else {
+        acceptingInput = false;
+
+        message.textContent =
+            "The echo was lost! Listen again and try once more.";
+
+        playerStep = 0;
+
+        setTimeout(() => {
+            showSequence();
+        }, 1000);
+    }
+}
+
+startButton.addEventListener("click", startGame);
+
+replayButton.addEventListener("click", () => {
+    if (gameStarted && !acceptingInput) return;
+
+    playerStep = 0;
+    showSequence();
 });
-</script>
 
+canvas.addEventListener("pointerdown", handleTap);
+
+drawBoard();
+</script>
 
 </body>
 </html>
-
