@@ -4,95 +4,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ONE CLAP | Echo Puzzle</title>
+<title>ONE CLAP | Rhythm Arcade</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
+    padding: 18px;
     background: #080d19;
-    color: #f1f5ff;
+    color: #f2f5ff;
     font-family: Arial, sans-serif;
     text-align: center;
-    padding: 20px;
 }
 
-header {
-    padding: 20px 0;
-}
+header { padding: 12px 0; }
 
 h1 {
     color: #8be9e5;
-    letter-spacing: 5px;
-    font-size: 34px;
+    font-size: 35px;
+    letter-spacing: 6px;
+    margin: 10px 0;
 }
 
-.subtitle {
-    color: #aab5c8;
-    font-size: 14px;
-}
+.subtitle { color: #9caec5; }
 
-.game-area {
+.game {
     max-width: 480px;
     margin: 25px auto;
-    padding: 24px 15px;
-    background: #141d30;
-    border: 1px solid #263650;
-    border-radius: 18px;
-}
-
-h2 {
-    margin-top: 5px;
+    padding: 22px 15px;
+    background: #141e32;
+    border: 1px solid #30405b;
+    border-radius: 20px;
 }
 
 .stats {
     display: flex;
     justify-content: space-around;
-    margin: 20px 0;
+    flex-wrap: wrap;
+    gap: 12px;
     color: #8be9e5;
+    margin: 22px 0;
     font-size: 14px;
 }
 
-#game-message {
+.status {
+    color: #c4d0e4;
     min-height: 45px;
-    color: #cbd5e8;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
-canvas {
-    width: 100%;
-    max-width: 340px;
-    height: auto;
-    background: #0c1425;
+.visualizer {
+    width: 230px;
+    height: 230px;
+    margin: 20px auto;
     border-radius: 50%;
-    touch-action: none;
-    margin: 10px auto;
-    display: block;
+    background: radial-gradient(circle, #203a55, #0b1425 70%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #344c68;
+    transition: .15s;
+}
+
+.visualizer.active {
+    box-shadow: 0 0 35px #57d9d9;
+    border-color: #8be9e5;
+    transform: scale(1.04);
+}
+
+.wave {
+    width: 110px;
+    height: 110px;
+    border: 3px solid #8be9e5;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #8be9e5;
+    font-size: 28px;
+    box-shadow: 0 0 20px #397e94;
 }
 
 button {
     background: #8be9e5;
-    color: #101827;
+    color: #0c1725;
     border: none;
+    padding: 13px 22px;
     border-radius: 30px;
-    padding: 13px 28px;
-    margin: 8px;
-    font-size: 15px;
+    margin: 7px;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
 }
 
 button:disabled {
-    opacity: 0.5;
+    opacity: .45;
+}
+
+.secondary {
+    background: #253b55;
+    color: white;
+}
+
+#tap-button {
+    width: 180px;
+    height: 65px;
+    font-size: 17px;
+}
+
+#tap-button:active {
+    transform: scale(.94);
+    background: white;
+}
+
+.panel {
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 12px;
+    background: #0d1729;
+    text-align: left;
+}
+
+.panel h3 {
+    color: #8be9e5;
+    text-align: center;
+}
+
+.panel p {
+    color: #b9c6d9;
+    font-size: 13px;
+}
+
+select {
+    background: #263a53;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+.leaderboard {
+    text-align: left;
+    color: #c6d3e5;
+    font-size: 14px;
+    line-height: 2;
 }
 
 footer {
     color: #77869d;
     font-size: 12px;
-    margin-top: 30px;
+    margin: 25px;
 }
 </style>
 </head>
@@ -101,292 +163,511 @@ footer {
 
 <header>
     <h1>ONE CLAP</h1>
-    <p class="subtitle">Listen. Remember. Repeat.</p>
+    <p class="subtitle">Feel the Beat. Own the Rhythm.</p>
 </header>
 
-<main class="game-area">
+<div class="game">
 
-    <h2>The Silent Valley</h2>
+    <h2>THE RHYTHM ARENA</h2>
 
     <div class="stats">
         <span>LEVEL: <b id="level">1</b></span>
         <span>SCORE: <b id="score">0</b></span>
+        <span>LIVES: <b id="lives">❤️❤️❤️</b></span>
     </div>
 
-    <p id="game-message">
-        The valley is waiting for your echo.
-        Press Start Game to begin.
+    <div class="panel">
+        <p>Choose your difficulty</p>
+        <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+        </select>
+    </div>
+
+    <p class="status" id="status">
+        Welcome to the Rhythm Arena!
+        Get ready to feel the beat.
     </p>
 
-    <canvas id="game-board"
-            width="360"
-            height="360">
-    </canvas>
-
-    <div>
-        <button id="start-button">Start Game</button>
-        <button id="replay-button" hidden>Replay Pattern</button>
+    <div class="visualizer" id="visualizer">
+        <div class="wave" id="wave">♪</div>
     </div>
 
-</main>
+    <button id="mic-button">Enable Microphone 🎤</button>
+
+    <br>
+
+    <button id="start-button">Start Challenge</button>
+
+    <br>
+
+    <button id="tap-button" class="secondary" disabled>
+        TAP TO CLAP 👏
+    </button>
+
+    <div class="panel">
+        <h3>HOW TO PLAY</h3>
+        <p>1. Listen carefully to the rhythm.</p>
+        <p>2. Remember the sound pattern.</p>
+        <p>3. Repeat the rhythm using real claps or taps.</p>
+        <p>4. Earn points and unlock harder levels.</p>
+    </div>
+
+    <div class="panel">
+        <h3>🏆 LEADERBOARD</h3>
+        <div id="leaderboard" class="leaderboard">
+            No scores yet. Play to enter!
+        </div>
+    </div>
+
+</div>
 
 <footer>
-    ONE CLAP | A Musical Echo Puzzle Adventure
+    ONE CLAP | Listen. Feel. Repeat.
 </footer>
 
 <script>
-const canvas = document.getElementById("game-board");
-const ctx = canvas.getContext("2d");
 
-const startButton = document.getElementById("start-button");
-const replayButton = document.getElementById("replay-button");
-const message = document.getElementById("game-message");
+const statusText = document.getElementById("status");
+const visualizer = document.getElementById("visualizer");
+const wave = document.getElementById("wave");
 
 const levelText = document.getElementById("level");
 const scoreText = document.getElementById("score");
+const livesText = document.getElementById("lives");
 
-const center = 180;
-const rings = 8;
-const positions = 12;
+const micButton = document.getElementById("mic-button");
+const startButton = document.getElementById("start-button");
+const tapButton = document.getElementById("tap-button");
+const difficulty = document.getElementById("difficulty");
 
 let level = 1;
 let score = 0;
-let sequence = [];
-let playerStep = 0;
-let activeStone = null;
-let gameStarted = false;
-let acceptingInput = false;
+let lives = 3;
+
 let audioContext = null;
+let analyser = null;
+let microphone = null;
 
-function getStonePosition(index) {
-    const ring = Math.floor(index / positions) + 1;
-    const position = index % positions;
+let micEnabled = false;
+let gameActive = false;
+let acceptingClaps = false;
 
-    const angle = (position * Math.PI * 2) / positions;
+let pattern = [];
+let matched = new Set();
 
-    return {
-        x: center + ring * 19 * Math.cos(angle),
-        y: center + ring * 19 * Math.sin(angle)
-    };
+let responseStart = 0;
+let lastClap = 0;
+let lastVolume = 0;
+
+let timers = [];
+let animationFrame = null;
+
+function updateStats() {
+    levelText.textContent = level;
+    scoreText.textContent = score;
+    livesText.textContent = "❤️".repeat(lives) +
+        "🖤".repeat(3 - lives);
 }
 
-function drawBoard() {
-    ctx.clearRect(0, 0, 360, 360);
-
-    for (let r = 1; r <= rings; r++) {
-        ctx.beginPath();
-        ctx.arc(center, center, r * 19, 0, Math.PI * 2);
-        ctx.strokeStyle = "#34445f";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-    }
-
-    for (let i = 0; i < rings * positions; i++) {
-        const point = getStonePosition(i);
-
-        ctx.beginPath();
-        ctx.arc(point.x, point.y, 5, 0, Math.PI * 2);
-
-        ctx.fillStyle =
-            activeStone === i ? "#8be9e5" : "#52617a";
-
-        ctx.fill();
-
-        if (activeStone === i) {
-            ctx.beginPath();
-            ctx.arc(point.x, point.y, 12, 0, Math.PI * 2);
-            ctx.strokeStyle = "#8be9e5";
-            ctx.stroke();
-        }
-    }
+function setStatus(text) {
+    statusText.textContent = text;
 }
 
-function playTone(index) {
+function pulse() {
+    visualizer.classList.add("active");
+    wave.textContent = "♪";
+
+    setTimeout(() => {
+        visualizer.classList.remove("active");
+        wave.textContent = "♪";
+    }, 220);
+}
+
+function playTone(frequency = 440) {
     if (!audioContext) return;
 
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
 
     oscillator.type = "sine";
-
-    oscillator.frequency.value = 220 + index * 5;
+    oscillator.frequency.value = frequency;
 
     gain.gain.setValueAtTime(
-        0.15,
-        audioContext.currentTime
+        0.2, audioContext.currentTime
     );
 
     gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        audioContext.currentTime + 0.4
+        0.001, audioContext.currentTime + 0.3
     );
 
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
 
     oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.4);
+    oscillator.stop(audioContext.currentTime + 0.3);
 }
 
-function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
 }
 
-function createSequence() {
-    const length = Math.min(2 + level, 10);
+function schedule(fn, delay) {
+    const timer = setTimeout(fn, delay);
+    timers.push(timer);
+}
 
-    sequence = [];
+async function enableMicrophone() {
+    try {
+        audioContext = audioContext ||
+            new (window.AudioContext ||
+            window.webkitAudioContext)();
+
+        await audioContext.resume();
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+                echoCancellation: false,
+                noiseSuppression: false,
+                autoGainControl: false
+            }
+        });
+
+        microphone = audioContext.createMediaStreamSource(stream);
+
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 1024;
+        analyser.smoothingTimeConstant = 0.1;
+
+        microphone.connect(analyser);
+
+        micEnabled = true;
+
+        micButton.textContent = "Microphone Connected ✓";
+
+        setStatus("Microphone ready! You can play using real claps.");
+
+        tapButton.disabled = false;
+
+        detectClaps();
+
+    } catch (error) {
+        micEnabled = false;
+
+        setStatus(
+            "Microphone permission unavailable. You can still play using the TAP TO CLAP button."
+        );
+
+        tapButton.disabled = false;
+    }
+}
+
+function detectClaps() {
+    if (!analyser) return;
+
+    const data = new Uint8Array(analyser.fftSize);
+
+    function checkSound() {
+        if (!analyser) return;
+
+        analyser.getByteTimeDomainData(data);
+
+        let sum = 0;
+
+        for (let i = 0; i < data.length; i++) {
+            const value = (data[i] - 128) / 128;
+            sum += value * value;
+        }
+
+        const rms = Math.sqrt(sum / data.length);
+        const now = performance.now();
+
+        const threshold = 0.075;
+
+        if (
+            acceptingClaps &&
+            rms > threshold &&
+            rms > lastVolume * 1.5 &&
+            now - lastClap > 300
+        ) {
+            lastClap = now;
+            registerClap();
+        }
+
+        lastVolume = rms;
+
+        animationFrame = requestAnimationFrame(checkSound);
+    }
+
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+
+    checkSound();
+}
+
+function createPattern() {
+    const settings = {
+        easy: { speed: 650, length: 3 },
+        medium: { speed: 480, length: 4 },
+        hard: { speed: 350, length: 5 }
+    };
+
+    const selected = settings[difficulty.value];
+
+    const speed = Math.max(
+        260,
+        selected.speed - (level - 1) * 20
+    );
+
+    const length = Math.min(
+        8,
+        selected.length + Math.floor((level - 1) / 3)
+    );
+
+    pattern = [];
+
+    let position = 0;
 
     for (let i = 0; i < length; i++) {
-        sequence.push(
-            Math.floor(Math.random() * rings * positions)
-        );
-    }
+        position += i === 0
+            ? 0
+            : speed * (Math.random() < 0.3 ? 1.5 : 1);
 
-    playerStep = 0;
+        pattern.push(Math.round(position));
+    }
 }
 
-async function showSequence() {
-    acceptingInput = false;
-    replayButton.hidden = true;
+async function playPattern() {
+    clearTimers();
 
-    message.textContent = "Listen carefully to the echo...";
+    acceptingClaps = false;
+    matched.clear();
 
-    activeStone = null;
-    drawBoard();
+    const duration = pattern[pattern.length - 1];
 
-    await sleep(700);
+    setStatus("Listen carefully... Remember the rhythm!");
 
-    for (const stone of sequence) {
-        activeStone = stone;
-        drawBoard();
-        playTone(stone);
+    const playbackStart = performance.now();
 
-        await sleep(550);
+    pattern.forEach((offset, index) => {
+        schedule(() => {
+            pulse();
+            playTone(350 + index * 100);
+        }, offset + 500);
+    });
 
-        activeStone = null;
-        drawBoard();
+    const playbackEnd = 500 + duration + 350;
 
-        await sleep(250);
+    schedule(() => {
+        responseStart = performance.now() + 800;
+
+        setStatus("YOUR TURN! Repeat the rhythm with claps.");
+
+        acceptingClaps = true;
+
+        schedule(() => {
+            if (!gameActive) return;
+
+            acceptingClaps = false;
+            finishRound();
+
+        }, duration + 1100);
+
+    }, playbackEnd + 800);
+}
+
+function registerClap() {
+    if (!acceptingClaps || !gameActive) return;
+
+    const now = performance.now();
+
+    if (now - lastClap < 250) return;
+
+    const elapsed = now - responseStart;
+
+    let nearestIndex = -1;
+    let nearestDistance = Infinity;
+
+    pattern.forEach((time, index) => {
+        if (matched.has(index)) return;
+
+        const distance = Math.abs(elapsed - time);
+
+        if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearestIndex = index;
+        }
+    });
+
+    pulse();
+
+    if (nearestIndex !== -1 && nearestDistance <= 320) {
+
+        matched.add(nearestIndex);
+
+        score += 100;
+        scoreText.textContent = score;
+
+        setStatus(
+            "Perfect timing! " +
+            matched.size + " / " + pattern.length + " beats matched."
+        );
+
+    } else {
+        setStatus("Clap detected, but timing was off. Keep going!");
     }
 
-    message.textContent = "Your turn! Repeat the pattern.";
-    acceptingInput = true;
-    replayButton.hidden = false;
+    if (matched.size === pattern.length) {
+        acceptingClaps = false;
+
+        clearTimers();
+
+        score += 50;
+        level++;
+
+        updateStats();
+
+        setStatus("AMAZING! Rhythm completed. Next level unlocked!");
+
+        schedule(() => {
+            nextRound();
+        }, 1500);
+    }
+}
+
+function finishRound() {
+    if (!gameActive) return;
+
+    if (matched.size === pattern.length) return;
+
+    lives--;
+
+    updateStats();
+
+    if (lives <= 0) {
+        endGame();
+        return;
+    }
+
+    setStatus(
+        "Rhythm missed! You have " + lives +
+        " lives left. Listen again!"
+    );
+
+    schedule(() => {
+        if (gameActive) playPattern();
+    }, 1500);
+}
+
+function nextRound() {
+    if (!gameActive) return;
+
+    createPattern();
+    playPattern();
 }
 
 function startGame() {
-    if (!audioContext) {
+    clearTimers();
+
+    if (audioContext) {
+        audioContext.resume();
+    } else {
         audioContext = new (
             window.AudioContext ||
             window.webkitAudioContext
         )();
     }
 
-    audioContext.resume();
-
     level = 1;
     score = 0;
+    lives = 3;
 
-    gameStarted = true;
+    gameActive = true;
+    acceptingClaps = false;
 
-    levelText.textContent = level;
-    scoreText.textContent = score;
+    lastClap = 0;
 
-    startButton.hidden = true;
+    updateStats();
 
-    createSequence();
-    showSequence();
+    tapButton.disabled = false;
+    startButton.textContent = "Restart Game";
+
+    createPattern();
+    playPattern();
 }
 
-function handleTap(event) {
-    if (!acceptingInput || !gameStarted) return;
+function endGame() {
+    gameActive = false;
+    acceptingClaps = false;
 
-    const rect = canvas.getBoundingClientRect();
+    clearTimers();
 
-    const scaleX = 360 / rect.width;
-    const scaleY = 360 / rect.height;
+    saveScore(score);
 
-    const x = (event.clientX - rect.left) * scaleX;
-    const y = (event.clientY - rect.top) * scaleY;
+    setStatus(
+        "GAME OVER! Final Score: " + score +
+        ". Press Start Challenge to try again."
+    );
 
-    let nearest = -1;
-    let minDistance = 100;
+    startButton.textContent = "Play Again";
+}
 
-    for (let i = 0; i < rings * positions; i++) {
-        const point = getStonePosition(i);
+function saveScore(value) {
+    let scores = [];
 
-        const distance = Math.hypot(
-            x - point.x,
-            y - point.y
+    try {
+        scores = JSON.parse(
+            localStorage.getItem("oneClapScores") || "[]"
         );
 
-        if (distance < minDistance) {
-            minDistance = distance;
-            nearest = i;
-        }
+        scores.push(value);
+
+        scores.sort((a, b) => b - a);
+
+        scores = scores.slice(0, 5);
+
+        localStorage.setItem(
+            "oneClapScores",
+            JSON.stringify(scores)
+        );
+
+    } catch (error) {
+        scores = [value];
     }
 
-    if (nearest === -1 || minDistance > 16) return;
-
-    activeStone = nearest;
-    playTone(nearest);
-    drawBoard();
-
-    setTimeout(() => {
-        activeStone = null;
-        drawBoard();
-    }, 200);
-
-    if (nearest === sequence[playerStep]) {
-        playerStep++;
-
-        if (playerStep === sequence.length) {
-            acceptingInput = false;
-
-            score += level * 10;
-            level++;
-
-            scoreText.textContent = score;
-            levelText.textContent = level;
-
-            message.textContent =
-                "Perfect echo! You unlocked the next level.";
-
-            replayButton.hidden = true;
-
-            setTimeout(() => {
-                createSequence();
-                showSequence();
-            }, 1300);
-        }
-
-    } else {
-        acceptingInput = false;
-
-        message.textContent =
-            "The echo was lost! Listen again and try once more.";
-
-        playerStep = 0;
-
-        setTimeout(() => {
-            showSequence();
-        }, 1000);
-    }
+    renderLeaderboard(scores);
 }
+
+function renderLeaderboard(scores) {
+    document.getElementById("leaderboard").innerHTML =
+        scores.length
+        ? scores.map((value, index) =>
+            (index + 1) + ". " + value + " points"
+          ).join("<br>")
+        : "No scores yet. Play to enter!";
+}
+
+micButton.addEventListener("click", enableMicrophone);
 
 startButton.addEventListener("click", startGame);
 
-replayButton.addEventListener("click", () => {
-    if (gameStarted && !acceptingInput) return;
-
-    playerStep = 0;
-    showSequence();
+tapButton.addEventListener("click", () => {
+    if (acceptingClaps) {
+        registerClap();
+    }
 });
 
-canvas.addEventListener("pointerdown", handleTap);
+try {
+    renderLeaderboard(
+        JSON.parse(localStorage.getItem("oneClapScores") || "[]")
+    );
+} catch (error) {
+    renderLeaderboard([]);
+}
 
-drawBoard();
+updateStats();
+
 </script>
 
 </body>
