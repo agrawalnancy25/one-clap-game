@@ -4,952 +4,1162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d19">
-<title>ONE CLAP | Rhythm Arcade</title>
+<meta name="theme-color" content="#070b18">
+<title>ONE CLAP — Rhythm Arcade</title>
 
 <style>
-* {
-    box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#070b18;
+  --panel:#10182b;
+  --cyan:#53e6ff;
+  --blue:#668cff;
+  --violet:#a77bff;
+  --white:#f4f7ff;
+  --muted:#8995b3;
+  --red:#ff657e;
 }
 
+* { box-sizing:border-box; margin:0; padding:0; }
+
 body {
-    margin: 0;
-    padding: 18px;
-    background: #080d19;
-    color: #f2f5ff;
-    font-family: Arial, sans-serif;
-    text-align: center;
+  min-height:100vh;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 50% 0%,#17254a 0%,transparent 48%),
+    radial-gradient(ellipse at 100% 100%,#151333 0%,transparent 40%),
+    var(--bg);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.22;
+  background-image:radial-gradient(#8da8ff 1px,transparent 1px);
+  background-size:34px 34px;
+  mask-image:linear-gradient(to bottom,black,transparent);
+}
+
+button { font:inherit; cursor:pointer; }
+
+.app {
+  width:min(100%,520px);
+  margin:auto;
+  padding:24px 18px 40px;
+  position:relative;
+  z-index:1;
 }
 
 header {
-    padding: 12px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
 }
 
-h1 {
-    color: #8be9e5;
-    font-size: 35px;
-    letter-spacing: 6px;
-    margin: 10px 0;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:2px;
 }
 
-.subtitle {
-    color: #9caec5;
-}
-
-.game {
-    max-width: 480px;
-    margin: 25px auto;
-    padding: 22px 15px;
-    background: #141e32;
-    border: 1px solid #30405b;
-    border-radius: 20px;
-}
-
-.stats {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 12px;
-    color: #8be9e5;
-    margin: 22px 0;
-    font-size: 14px;
+.brand-icon {
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:#07111e;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  box-shadow:0 0 22px #53e6ff55;
+  font-size:20px;
 }
 
 .status {
-    color: #c4d0e4;
-    min-height: 55px;
-    line-height: 1.6;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#9ba8c5;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:700;
+}
+
+.status-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#65718c;
+}
+
+.status-dot.live {
+  background:#53e6ff;
+  box-shadow:0 0 12px #53e6ff;
+}
+
+.hero { text-align:center; margin-bottom:25px; }
+
+.eyebrow {
+  color:var(--cyan);
+  font-size:10px;
+  letter-spacing:4px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+h1 {
+  font-size:clamp(38px,11vw,58px);
+  font-weight:900;
+  letter-spacing:-3px;
+  line-height:1;
+  background:linear-gradient(110deg,#fff 20%,#72eaff 55%,#a58bff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:12px;
+  line-height:1.6;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-bottom:19px;
+}
+
+.stat {
+  background:#111a2eaa;
+  border:1px solid #ffffff12;
+  border-radius:15px;
+  padding:13px 8px;
+  text-align:center;
+}
+
+.stat small {
+  color:var(--muted);
+  display:block;
+  font-size:9px;
+  letter-spacing:1.5px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+.stat strong {
+  font-size:22px;
+  font-weight:800;
+}
+
+.stat strong.cyan { color:var(--cyan); }
+.stat strong.violet { color:var(--violet); }
+
+.game-card {
+  border:1px solid #7f9cff26;
+  border-radius:25px;
+  padding:20px 17px;
+  background:linear-gradient(145deg,#14203aee,#0d1428f2);
+  box-shadow:0 18px 60px #0007,inset 0 1px #ffffff12;
+}
+
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.card-label {
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.level-pill {
+  font-size:10px;
+  font-weight:800;
+  color:var(--cyan);
+  border:1px solid #53e6ff44;
+  background:#53e6ff0d;
+  border-radius:30px;
+  padding:7px 11px;
 }
 
 .visualizer {
-    width: 230px;
-    height: 230px;
-    max-width: 75vw;
-    max-height: 75vw;
-    margin: 20px auto;
-    border-radius: 50%;
-    background: radial-gradient(circle, #203a55, #0b1425 70%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 2px solid #344c68;
-    transition: .15s;
+  height:210px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border-radius:20px;
+  background:radial-gradient(circle,#182b4b 0%,#101a30 42%,#0d1528 75%);
+  border:1px solid #ffffff0b;
 }
 
-.visualizer.active {
-    box-shadow: 0 0 35px #57d9d9;
-    border-color: #8be9e5;
-    transform: scale(1.04);
+.orbit {
+  position:absolute;
+  width:155px;
+  height:155px;
+  border:1px solid #53e6ff26;
+  border-radius:50%;
+}
+
+.orbit.two {
+  width:190px;
+  height:190px;
+  border-color:#a77bff22;
+}
+
+.orbit.three {
+  width:225px;
+  height:225px;
+  border-color:#668cff19;
+}
+
+.core {
+  position:relative;
+  width:104px;
+  height:104px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 35% 30%,#254d70,#142543 65%,#10182b);
+  border:1px solid #66eaff88;
+  box-shadow:0 0 30px #53e6ff35,inset 0 0 25px #53e6ff1a;
+  transition:.2s;
+  z-index:2;
+}
+
+.core span { font-size:34px; }
+
+.visualizer.active .core {
+  transform:scale(1.08);
+  box-shadow:0 0 55px #53e6ff88,inset 0 0 35px #53e6ff44;
+  border-color:var(--cyan);
+}
+
+.visualizer.active .orbit {
+  animation:orbitPulse 1s ease-out infinite;
+}
+
+.visualizer.active .orbit.two { animation-delay:.2s; }
+.visualizer.active .orbit.three { animation-delay:.4s; }
+
+@keyframes orbitPulse {
+  0% { transform:scale(.82); opacity:.9; }
+  100% { transform:scale(1.12); opacity:0; }
 }
 
 .wave {
-    width: 110px;
-    height: 110px;
-    border: 3px solid #8be9e5;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #8be9e5;
-    font-size: 28px;
-    box-shadow: 0 0 20px #397e94;
+  position:absolute;
+  bottom:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  height:25px;
 }
 
-button {
-    background: #8be9e5;
-    color: #0c1725;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 30px;
-    margin: 7px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    touch-action: manipulation;
+.wave i {
+  width:3px;
+  height:5px;
+  border-radius:5px;
+  background:var(--cyan);
+  opacity:.5;
 }
 
-button:disabled {
-    opacity: .45;
-    cursor: not-allowed;
+.visualizer.active .wave i {
+  animation:wave .55s ease-in-out infinite alternate;
 }
 
-.secondary {
-    background: #253b55;
-    color: white;
+.wave i:nth-child(2n) { animation-delay:.12s; }
+.wave i:nth-child(3n) { animation-delay:.25s; }
+
+@keyframes wave {
+  to { height:23px; opacity:1; }
 }
 
-#tap-button {
-    width: 180px;
-    height: 65px;
-    font-size: 17px;
+.message {
+  text-align:center;
+  min-height:45px;
+  padding-top:15px;
+  font-size:13px;
+  font-weight:700;
 }
 
-#tap-button:active {
-    transform: scale(.94);
-    background: white;
+.message span { color:var(--cyan); }
+
+.timeline {
+  display:flex;
+  gap:7px;
+  margin:13px 0 19px;
 }
 
-.panel {
-    margin: 20px 0;
-    padding: 15px;
-    border-radius: 12px;
-    background: #0d1729;
-    text-align: left;
+.beat {
+  flex:1;
+  height:6px;
+  border-radius:10px;
+  background:#28334c;
+  transition:.2s;
 }
 
-.panel h3 {
-    color: #8be9e5;
-    text-align: center;
+.beat.done { background:var(--cyan); box-shadow:0 0 10px #53e6ff77; }
+.beat.missed { background:var(--red); }
+
+.difficulty {
+  margin:20px 0 17px;
 }
 
-.panel p {
-    color: #b9c6d9;
-    font-size: 13px;
-    line-height: 1.6;
+.section-heading {
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1.7px;
+  font-weight:800;
+  margin-bottom:10px;
 }
 
-select {
-    background: #263a53;
-    color: white;
-    padding: 10px;
-    border-radius: 8px;
-    border: none;
+.difficulty-options {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.diff-btn {
+  border:1px solid #ffffff18;
+  background:#ffffff06;
+  color:#9ba8c5;
+  padding:12px 5px;
+  border-radius:12px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.diff-btn.selected {
+  color:var(--cyan);
+  border-color:#53e6ff88;
+  background:#53e6ff12;
+  box-shadow:inset 0 0 15px #53e6ff0b;
+}
+
+.mode-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:18px 0;
+}
+
+.mode-btn {
+  flex:1;
+  border:1px solid #ffffff18;
+  border-radius:12px;
+  padding:11px 5px;
+  color:#9ba8c5;
+  background:#ffffff06;
+  font-size:11px;
+  font-weight:800;
+}
+
+.mode-btn.selected {
+  color:var(--violet);
+  border-color:#a77bff88;
+  background:#a77bff12;
+}
+
+.primary-btn {
+  width:100%;
+  border:0;
+  border-radius:14px;
+  padding:16px;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:1.4px;
+  color:#06101c;
+  background:linear-gradient(100deg,#53e6ff,#7d9aff 60%,#a77bff);
+  box-shadow:0 8px 28px #53e6ff25;
+  transition:.2s;
+}
+
+.primary-btn:active { transform:scale(.98); }
+
+.primary-btn:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.tap-btn {
+  width:100%;
+  height:64px;
+  border:1px solid #53e6ff66;
+  border-radius:15px;
+  background:#53e6ff12;
+  color:var(--cyan);
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin-top:10px;
+  display:none;
+  touch-action:manipulation;
+}
+
+.tap-btn:active { background:#53e6ff30; transform:scale(.98); }
+
+.mic-panel {
+  margin-top:17px;
+  border:1px solid #ffffff12;
+  border-radius:13px;
+  background:#080f20aa;
+  padding:12px;
+}
+
+.mic-top {
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:var(--muted);
+  margin-bottom:9px;
+}
+
+.mic-track {
+  height:5px;
+  background:#26334b;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.mic-fill {
+  height:100%;
+  width:0%;
+  border-radius:10px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  transition:width .06s;
+}
+
+.bottom-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:17px;
+}
+
+.info-card {
+  border:1px solid #ffffff12;
+  background:#10182b99;
+  border-radius:14px;
+  padding:13px;
+}
+
+.info-card small {
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.3px;
+  font-weight:800;
+}
+
+.info-card strong {
+  display:block;
+  font-size:17px;
+  margin-top:7px;
 }
 
 .leaderboard {
-    text-align: left;
-    color: #c6d3e5;
-    font-size: 14px;
-    line-height: 2;
+  margin-top:20px;
+  padding:17px;
+  background:#10182b99;
+  border:1px solid #ffffff12;
+  border-radius:17px;
 }
+
+.leaderboard h3 {
+  font-size:11px;
+  letter-spacing:1.5px;
+  margin-bottom:12px;
+}
+
+.leader-row {
+  display:flex;
+  justify-content:space-between;
+  padding:9px 0;
+  border-top:1px solid #ffffff0b;
+  color:#b8c3dc;
+  font-size:11px;
+}
+
+.leader-row b { color:var(--cyan); }
 
 footer {
-    color: #77869d;
-    font-size: 12px;
-    margin: 25px;
+  text-align:center;
+  color:#65718c;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:25px;
 }
 
-#mic-meter {
-    width: 100%;
-    height: 7px;
-    background: #263a53;
-    border-radius: 10px;
-    margin: 12px 0;
-    overflow: hidden;
+.overlay {
+  position:fixed;
+  inset:0;
+  background:#050916dd;
+  backdrop-filter:blur(12px);
+  z-index:10;
+  display:none;
+  place-items:center;
+  padding:20px;
 }
 
-#mic-level {
-    width: 0%;
-    height: 100%;
-    background: #8be9e5;
-    transition: width .08s;
+.overlay.show { display:grid; }
+
+.result-box {
+  width:min(100%,360px);
+  border:1px solid #53e6ff55;
+  border-radius:23px;
+  padding:27px 22px;
+  text-align:center;
+  background:linear-gradient(145deg,#182541,#0d1428);
+  box-shadow:0 0 70px #53e6ff22;
 }
 
-@media (max-width: 400px) {
-    body {
-        padding: 10px;
-    }
+.result-box h2 {
+  font-size:26px;
+  margin-bottom:9px;
+}
 
-    h1 {
-        font-size: 29px;
-    }
+.result-box p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:18px;
+}
 
-    .game {
-        padding: 17px 10px;
-    }
+.final-score {
+  font-size:48px;
+  font-weight:900;
+  color:var(--cyan);
+  margin:15px 0;
+}
+
+@media(max-width:360px) {
+  .app { padding:18px 12px 30px; }
+  .visualizer { height:190px; }
+  .stat strong { font-size:19px; }
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
 <header>
-    <h1>ONE CLAP</h1>
-    <p class="subtitle">Feel the Beat. Own the Rhythm.</p>
+  <div class="brand">
+    <div class="brand-icon">◉</div>
+    ONE CLAP
+  </div>
+  <div class="status">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="statusText">SYSTEM READY</span>
+  </div>
 </header>
 
-<div class="game">
+<section class="hero">
+  <div class="eyebrow">THE RHYTHM CHALLENGE</div>
+  <h1>FEEL THE<br>BEAT.</h1>
+  <p class="subtitle">Listen carefully. Follow the rhythm.<br>One clap can change everything.</p>
+</section>
 
-    <h2>THE RHYTHM ARENA</h2>
+<section class="stats">
+  <div class="stat">
+    <small>SCORE</small>
+    <strong class="cyan" id="score">0000</strong>
+  </div>
+  <div class="stat">
+    <small>COMBO</small>
+    <strong class="violet" id="combo">0x</strong>
+  </div>
+  <div class="stat">
+    <small>LIVES</small>
+    <strong id="lives">♥ ♥ ♥</strong>
+  </div>
+</section>
 
-    <div class="stats">
-        <span>LEVEL: <b id="level">1</b></span>
-        <span>SCORE: <b id="score">0</b></span>
-        <span>LIVES: <b id="lives">❤️❤️❤️</b></span>
+<section class="game-card">
+  <div class="card-top">
+    <span class="card-label">RHYTHM ENGINE</span>
+    <span class="level-pill" id="level">LEVEL 01</span>
+  </div>
+
+  <div class="visualizer" id="visualizer">
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="orbit three"></div>
+    <div class="core"><span id="coreIcon">◉</span></div>
+    <div class="wave" id="wave"></div>
+  </div>
+
+  <div class="message" id="message">
+    Ready to test your <span>rhythm?</span>
+  </div>
+
+  <div class="timeline" id="timeline">
+    <div class="beat"></div>
+    <div class="beat"></div>
+    <div class="beat"></div>
+    <div class="beat"></div>
+  </div>
+
+  <div class="difficulty">
+    <div class="section-heading">SELECT DIFFICULTY</div>
+    <div class="difficulty-options">
+      <button class="diff-btn selected" data-level="easy">EASY</button>
+      <button class="diff-btn" data-level="medium">MEDIUM</button>
+      <button class="diff-btn" data-level="hard">HARD</button>
     </div>
+  </div>
 
-    <div class="panel">
-        <p>Choose your difficulty</p>
-        <select id="difficulty">
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-        </select>
+  <div class="section-heading">INPUT MODE</div>
+  <div class="mode-row">
+    <button class="mode-btn selected" id="micMode">🎙 MIC MODE</button>
+    <button class="mode-btn" id="tapMode">👆 TAP MODE</button>
+  </div>
+
+  <button class="primary-btn" id="startBtn">START GAME →</button>
+  <button class="tap-btn" id="tapBtn">TAP / CLAP NOW</button>
+
+  <div class="mic-panel">
+    <div class="mic-top">
+      <span>MICROPHONE INPUT</span>
+      <span id="micStatus">NOT CONNECTED</span>
     </div>
+    <div class="mic-track"><div class="mic-fill" id="micFill"></div></div>
+  </div>
+</section>
 
-    <p class="status" id="status">
-        Welcome to the Rhythm Arena!
-        Get ready to feel the beat.
-    </p>
-
-    <div class="visualizer" id="visualizer">
-        <div class="wave" id="wave">♪</div>
-    </div>
-
-    <button id="mic-button">Enable Microphone 🎤</button>
-
-    <div id="mic-meter">
-        <div id="mic-level"></div>
-    </div>
-
-    <br>
-
-    <button id="start-button">Start Challenge</button>
-
-    <br>
-
-    <button id="tap-button" class="secondary" disabled>
-        TAP TO CLAP 👏
-    </button>
-
-    <div class="panel">
-        <h3>HOW TO PLAY</h3>
-        <p>1. Listen carefully to the rhythm.</p>
-        <p>2. Remember the sound pattern.</p>
-        <p>3. Repeat the rhythm using real claps or taps.</p>
-        <p>4. Earn points and unlock harder levels.</p>
-    </div>
-
-    <div class="panel">
-        <h3>🏆 LEADERBOARD</h3>
-        <div id="leaderboard" class="leaderboard">
-            No scores yet. Play to enter!
-        </div>
-    </div>
-
+<div class="bottom-grid">
+  <div class="info-card">
+    <small>ACCURACY</small>
+    <strong id="accuracy">100%</strong>
+  </div>
+  <div class="info-card">
+    <small>BEST SCORE</small>
+    <strong id="bestScore">0</strong>
+  </div>
 </div>
 
-<footer>
-    ONE CLAP | Listen. Feel. Repeat.
-</footer>
+<section class="leaderboard">
+  <h3>🏆 PERSONAL LEADERBOARD</h3>
+  <div id="leaderboardList">
+    <div class="leader-row"><span>No scores yet</span><b>—</b></div>
+  </div>
+</section>
+
+<footer>ONE CLAP · RHYTHM IS EVERYTHING</footer>
+</div>
+
+<div class="overlay" id="resultOverlay">
+  <div class="result-box">
+    <div class="eyebrow">SESSION COMPLETE</div>
+    <h2 id="resultTitle">NICE RUN!</h2>
+    <p id="resultText">Your rhythm journey continues.</p>
+    <div class="final-score" id="finalScore">0</div>
+    <p id="resultStats"></p>
+    <button class="primary-btn" id="againBtn">PLAY AGAIN ↗</button>
+  </div>
+</div>
 
 <script>
-
-// ELEMENTS
-
-const statusText = document.getElementById("status");
-const visualizer = document.getElementById("visualizer");
-const wave = document.getElementById("wave");
-
-const levelText = document.getElementById("level");
-const scoreText = document.getElementById("score");
-const livesText = document.getElementById("lives");
-
-const micButton = document.getElementById("mic-button");
-const startButton = document.getElementById("start-button");
-const tapButton = document.getElementById("tap-button");
-const difficulty = document.getElementById("difficulty");
-const micLevel = document.getElementById("mic-level");
-
-// GAME VARIABLES
-
-let level = 1;
-let score = 0;
-let lives = 3;
+const $ = id => document.getElementById(id);
 
 let audioContext = null;
 let analyser = null;
 let microphone = null;
-let microphoneStream = null;
+let micStream = null;
+let micFrame = null;
 
-let micEnabled = false;
-let gameActive = false;
-let acceptingClaps = false;
-let micStarting = false;
+let gameRunning = false;
+let mode = "mic";
+let difficulty = "easy";
 
-let pattern = [];
-let matched = new Set();
-
+let score = 0;
+let combo = 0;
+let lives = 3;
+let level = 1;
+let totalHits = 0;
+let totalAttempts = 0;
+let sequence = [];
+let beatIndex = 0;
+let roundTimeout = null;
+let lastMicClap = 0;
+let lastInput = 0;
 let responseStart = 0;
-let lastClap = 0;
-let lastVolume = 0;
+let responseEnd = 0;
+let threshold = 0.025;
+let noiseFloor = 0.008;
+let roundDuration = 2500;
+let listening = false;
+let currentRoundHits = 0;
+let currentRoundAttempts = 0;
 
-let timers = [];
-let animationFrame = null;
-let pulseTimer = null;
+const settings = {
+  easy:   { beats:3, bpm:75, tolerance:300 },
+  medium: { beats:4, bpm:105, tolerance:230 },
+  hard:   { beats:5, bpm:135, tolerance:170 }
+};
 
-// GAME STATS
+function makeWave() {
+  $("wave").innerHTML = "";
+  for(let i=0;i<23;i++) {
+    const bar = document.createElement("i");
+    $("wave").appendChild(bar);
+  }
+}
+makeWave();
 
-function updateStats() {
-    levelText.textContent = level;
-    scoreText.textContent = score;
-
-    livesText.textContent =
-        "❤️".repeat(lives) +
-        "🖤".repeat(3 - lives);
+function updateUI() {
+  $("score").textContent = String(score).padStart(4,"0");
+  $("combo").textContent = combo + "x";
+  $("lives").textContent = "♥ ".repeat(lives).trim() || "—";
+  $("level").textContent = "LEVEL " + String(level).padStart(2,"0");
+  $("accuracy").textContent = totalAttempts
+    ? Math.round(totalHits/totalAttempts*100) + "%"
+    : "100%";
 }
 
-function setStatus(text) {
-    statusText.textContent = text;
+function setMessage(text, highlight="") {
+  $("message").innerHTML = highlight
+    ? text + ' <span>' + highlight + '</span>'
+    : text;
 }
 
-// VISUAL EFFECT
+function setStatus(text, live=false) {
+  $("statusText").textContent = text;
+  $("statusDot").classList.toggle("live",live);
+}
 
 function pulse() {
-    visualizer.classList.add("active");
-    wave.textContent = "♪";
-
-    clearTimeout(pulseTimer);
-
-    pulseTimer = setTimeout(() => {
-        visualizer.classList.remove("active");
-    }, 220);
+  $("visualizer").classList.add("active");
+  setTimeout(() => $("visualizer").classList.remove("active"),220);
 }
 
-// SOUND GENERATION
-
-function playTone(frequency = 440) {
-    if (!audioContext) return;
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
-
-    gain.gain.setValueAtTime(
-        0.2,
-        audioContext.currentTime
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        audioContext.currentTime + 0.3
-    );
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start();
-
-    oscillator.stop(
-        audioContext.currentTime + 0.3
-    );
+function tone(frequency=440,duration=.1,type="sine",volume=.12) {
+  if(!audioContext) return;
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  osc.type = type;
+  osc.frequency.value = frequency;
+  gain.gain.setValueAtTime(volume,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime+duration);
 }
 
-// TIMER MANAGEMENT
+async function setupAudio() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) throw new Error("Audio is not supported in this browser.");
 
-function clearTimers() {
-    timers.forEach(clearTimeout);
-    timers = [];
-}
+    if(!audioContext) audioContext = new AudioCtx();
+    if(audioContext.state === "suspended") await audioContext.resume();
 
-function schedule(fn, delay) {
-    const timer = setTimeout(fn, delay);
-    timers.push(timer);
-}
+    if(mode === "mic") {
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Microphone requires HTTPS. Open the game using GitHub Pages.");
+      }
 
-// MICROPHONE SETUP
+      if(!micStream) {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio:{
+            echoCancellation:false,
+            noiseSuppression:false,
+            autoGainControl:false
+          }
+        });
+      }
 
-async function enableMicrophone() {
-
-    if (micStarting) return;
-
-    if (!navigator.mediaDevices ||
-        !navigator.mediaDevices.getUserMedia) {
-
-        setStatus(
-            "Microphone is unavailable. Use TAP TO CLAP instead."
-        );
-
-        tapButton.disabled = false;
-        return;
-    }
-
-    micStarting = true;
-    micButton.disabled = true;
-
-    try {
-
-        audioContext = audioContext ||
-            new (window.AudioContext ||
-            window.webkitAudioContext)();
-
-        await audioContext.resume();
-
-        microphoneStream =
-            await navigator.mediaDevices.getUserMedia({
-                audio: {
-                    echoCancellation: false,
-                    noiseSuppression: false,
-                    autoGainControl: false
-                }
-            });
-
-        microphone =
-            audioContext.createMediaStreamSource(
-                microphoneStream
-            );
-
+      if(!analyser) {
         analyser = audioContext.createAnalyser();
-
         analyser.fftSize = 2048;
-        analyser.smoothingTimeConstant = 0.05;
-
+        analyser.smoothingTimeConstant = 0.15;
+        microphone = audioContext.createMediaStreamSource(micStream);
         microphone.connect(analyser);
+      }
 
-        micEnabled = true;
-
-        lastVolume = 0;
-        lastClap = 0;
-
-        micButton.textContent =
-            "Microphone Connected ✓";
-
-        setStatus(
-            "Microphone ready! Try clapping to test it."
-        );
-
-        tapButton.disabled = false;
-
-        detectClaps();
-
-    } catch (error) {
-
-        micEnabled = false;
-
-        micButton.textContent =
-            "Enable Microphone 🎤";
-
-        setStatus(
-            "Microphone permission unavailable. You can still play using TAP TO CLAP."
-        );
-
-        tapButton.disabled = false;
-
-    } finally {
-
-        micStarting = false;
-        micButton.disabled = false;
+      $("micStatus").textContent = "CONNECTED";
+      setStatus("MIC CONNECTED",true);
+      startMicDetection();
     }
+    return true;
+  } catch(error) {
+    console.error(error);
+    $("micStatus").textContent = "MIC UNAVAILABLE";
+    setStatus("MIC ERROR",false);
+    setMessage("Microphone access failed.", "Check permission");
+    alert("Microphone could not start. Please allow microphone permission in Chrome and open the GitHub Pages HTTPS link. You can also switch to TAP MODE.");
+    return false;
+  }
 }
 
-// REAL CLAP DETECTION
+function startMicDetection() {
+  if(!analyser || micFrame) return;
 
-function detectClaps() {
+  const data = new Uint8Array(analyser.fftSize);
 
-    if (!analyser) return;
+  function detect() {
+    if(!analyser) return;
 
-    const data = new Uint8Array(analyser.fftSize);
+    analyser.getByteTimeDomainData(data);
+    let sum = 0;
+    let peak = 0;
 
-    function checkSound() {
-
-        if (!analyser) return;
-
-        analyser.getByteTimeDomainData(data);
-
-        let sum = 0;
-        let peak = 0;
-
-        for (let i = 0; i < data.length; i++) {
-
-            const value = (data[i] - 128) / 128;
-
-            sum += value * value;
-
-            peak = Math.max(peak, Math.abs(value));
-        }
-
-        const rms = Math.sqrt(sum / data.length);
-        const now = performance.now();
-
-        // MICROPHONE LEVEL VISUALIZATION
-
-        micLevel.style.width =
-            Math.min(100, rms * 500) + "%";
-
-        // CLAP SENSITIVITY
-
-        const threshold = 0.025;
-
-        if (
-            micEnabled &&
-            acceptingClaps &&
-            rms > threshold &&
-            peak > 0.08 &&
-            rms > lastVolume * 1.25 &&
-            now - lastClap > 250
-        ) {
-
-            registerClap();
-        }
-
-        lastVolume = rms;
-
-        animationFrame =
-            requestAnimationFrame(checkSound);
+    for(let i=0;i<data.length;i++) {
+      const value = (data[i]-128)/128;
+      sum += value*value;
+      peak = Math.max(peak,Math.abs(value));
     }
 
-    if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
-    }
-
-    checkSound();
-}
-
-// GENERATE RHYTHM PATTERN
-
-function createPattern() {
-
-    const settings = {
-
-        easy: {
-            speed: 650,
-            length: 3
-        },
-
-        medium: {
-            speed: 480,
-            length: 4
-        },
-
-        hard: {
-            speed: 350,
-            length: 5
-        }
-    };
-
-    const selected = settings[difficulty.value];
-
-    const speed = Math.max(
-        260,
-        selected.speed - (level - 1) * 20
-    );
-
-    const length = Math.min(
-        8,
-        selected.length +
-        Math.floor((level - 1) / 3)
-    );
-
-    pattern = [];
-
-    let position = 0;
-
-    for (let i = 0; i < length; i++) {
-
-        position += i === 0
-            ? 0
-            : speed * (
-                Math.random() < 0.3 ? 1.5 : 1
-            );
-
-        pattern.push(Math.round(position));
-    }
-}
-
-// PLAY RHYTHM
-
-async function playPattern() {
-
-    if (!gameActive) return;
-
-    clearTimers();
-
-    acceptingClaps = false;
-
-    matched.clear();
-
-    const duration =
-        pattern[pattern.length - 1];
-
-    setStatus(
-        "Listen carefully... Remember the rhythm!"
-    );
-
-    pattern.forEach((offset, index) => {
-
-        schedule(() => {
-
-            pulse();
-
-            playTone(350 + index * 100);
-
-        }, offset + 500);
-
-    });
-
-    const playbackEnd = 500 + duration + 350;
-
-    schedule(() => {
-
-        responseStart = performance.now();
-
-        setStatus(
-            "YOUR TURN! Repeat the rhythm with claps."
-        );
-
-        acceptingClaps = true;
-
-        schedule(() => {
-
-            if (!gameActive) return;
-
-            acceptingClaps = false;
-
-            finishRound();
-
-        }, duration + 1100);
-
-    }, playbackEnd + 800);
-}
-
-// REGISTER REAL OR MANUAL CLAP
-
-function registerClap() {
-
-    if (!acceptingClaps || !gameActive) return;
-
+    const rms = Math.sqrt(sum/data.length);
     const now = performance.now();
 
-    // DEBOUNCE: PREVENT DUPLICATE CLAPS
+    $("micFill").style.width = Math.min(100,rms*550) + "%";
 
-    if (now - lastClap < 250) return;
-
-    lastClap = now;
-
-    const elapsed = now - responseStart;
-
-    let nearestIndex = -1;
-    let nearestDistance = Infinity;
-
-    pattern.forEach((time, index) => {
-
-        if (matched.has(index)) return;
-
-        const distance = Math.abs(elapsed - time);
-
-        if (distance < nearestDistance) {
-
-            nearestDistance = distance;
-            nearestIndex = index;
-        }
-    });
-
-    pulse();
-
-    if (
-        nearestIndex !== -1 &&
-        nearestDistance <= 250
-    ) {
-
-        matched.add(nearestIndex);
-
-        score += 100;
-
-        scoreText.textContent = score;
-
-        setStatus(
-            "PERFECT! " +
-            matched.size +
-            " / " +
-            pattern.length +
-            " beats matched."
-        );
-
-    } else {
-
-        setStatus(
-            "Clap detected, but timing was off. Keep going!"
-        );
+    if(gameRunning && mode === "mic" && listening) {
+      const dynamicThreshold = Math.max(threshold,noiseFloor*2.8);
+      if(rms > dynamicThreshold && peak > dynamicThreshold*1.25 &&
+         now-lastMicClap > 250 && now >= responseStart && now <= responseEnd) {
+        lastMicClap = now;
+        registerClap(now);
+      } else if(rms < dynamicThreshold*.7) {
+        noiseFloor = noiseFloor*.98 + rms*.02;
+      }
     }
 
-    // COMPLETE ROUND
+    micFrame = requestAnimationFrame(detect);
+  }
 
-    if (matched.size === pattern.length) {
-
-        acceptingClaps = false;
-
-        clearTimers();
-
-        score += 50;
-        level++;
-
-        updateStats();
-
-        setStatus(
-            "AMAZING! Rhythm completed. Next level unlocked!"
-        );
-
-        schedule(() => {
-
-            nextRound();
-
-        }, 1500);
-    }
+  micFrame = requestAnimationFrame(detect);
 }
 
-// ROUND TIMEOUT
-
-function finishRound() {
-
-    if (!gameActive) return;
-
-    if (matched.size === pattern.length) return;
-
-    lives--;
-
-    updateStats();
-
-    if (lives <= 0) {
-
-        endGame();
-
-        return;
-    }
-
-    setStatus(
-        "Rhythm missed! You have " +
-        lives +
-        " lives left. Listen again!"
-    );
-
-    schedule(() => {
-
-        if (gameActive) {
-            playPattern();
-        }
-
-    }, 1500);
+function setMode(nextMode) {
+  if(gameRunning) return;
+  mode = nextMode;
+  $("micMode").classList.toggle("selected",mode==="mic");
+  $("tapMode").classList.toggle("selected",mode==="tap");
+  $("tapBtn").style.display = "none";
+  $("micStatus").textContent = mode==="mic" ? "READY TO CONNECT" : "TAP MODE ACTIVE";
+  setStatus(mode==="mic" ? "SYSTEM READY" : "TAP MODE READY");
 }
 
-// NEXT LEVEL
+$("micMode").addEventListener("click",()=>setMode("mic"));
+$("tapMode").addEventListener("click",()=>setMode("tap"));
 
-function nextRound() {
-
-    if (!gameActive) return;
-
-    createPattern();
-
-    playPattern();
-}
-
-// START GAME
-
-async function startGame() {
-
-    clearTimers();
-
-    try {
-
-        if (audioContext) {
-            await audioContext.resume();
-
-        } else {
-
-            audioContext = new (
-                window.AudioContext ||
-                window.webkitAudioContext
-            )();
-
-            await audioContext.resume();
-        }
-
-    } catch (error) {
-
-        setStatus(
-            "Audio could not start. Please try again."
-        );
-
-        return;
-    }
-
-    level = 1;
-    score = 0;
-    lives = 3;
-
-    gameActive = true;
-    acceptingClaps = false;
-
-    lastClap = 0;
-    lastVolume = 0;
-
-    updateStats();
-
-    tapButton.disabled = false;
-
-    startButton.textContent = "Restart Game";
-
-    createPattern();
-
-    playPattern();
-}
-
-// END GAME
-
-function endGame() {
-
-    gameActive = false;
-    acceptingClaps = false;
-
-    clearTimers();
-
-    saveScore(score);
-
-    setStatus(
-        "GAME OVER! Final Score: " +
-        score +
-        ". Press Start Challenge to try again."
-    );
-
-    startButton.textContent = "Play Again";
-}
-
-// SAVE SCORE
-
-function saveScore(value) {
-
-    let scores = [];
-
-    try {
-
-        scores = JSON.parse(
-            localStorage.getItem("oneClapScores") || "[]"
-        );
-
-        if (!Array.isArray(scores)) {
-            scores = [];
-        }
-
-        scores.push(value);
-
-        scores.sort((a, b) => b - a);
-
-        scores = scores.slice(0, 5);
-
-        localStorage.setItem(
-            "oneClapScores",
-            JSON.stringify(scores)
-        );
-
-    } catch (error) {
-
-        scores = [value];
-    }
-
-    renderLeaderboard(scores);
-}
-
-// LEADERBOARD
-
-function renderLeaderboard(scores) {
-
-    const board =
-        document.getElementById("leaderboard");
-
-    board.replaceChildren();
-
-    if (!scores.length) {
-
-        board.textContent =
-            "No scores yet. Play to enter!";
-
-        return;
-    }
-
-    scores.forEach((value, index) => {
-
-        const line = document.createElement("div");
-
-        line.textContent =
-            (index + 1) + ". " + value + " points";
-
-        board.appendChild(line);
-    });
-}
-
-// BUTTON EVENTS
-
-micButton.addEventListener(
-    "click",
-    enableMicrophone
-);
-
-startButton.addEventListener(
-    "click",
-    startGame
-);
-
-tapButton.addEventListener("click", () => {
-
-    if (acceptingClaps && gameActive) {
-
-        registerClap();
-    }
+document.querySelectorAll(".diff-btn").forEach(button=>{
+  button.addEventListener("click",()=>{
+    if(gameRunning) return;
+    difficulty = button.dataset.level;
+    document.querySelectorAll(".diff-btn").forEach(b=>b.classList.remove("selected"));
+    button.classList.add("selected");
+  });
 });
 
-// LOAD SAVED SCORES
+function makeSequence() {
+  const count = settings[difficulty].beats;
+  const beatGap = 60000/settings[difficulty].bpm;
+  sequence = [];
 
-try {
-
-    const savedScores = JSON.parse(
-        localStorage.getItem("oneClapScores") || "[]"
-    );
-
-    renderLeaderboard(
-        Array.isArray(savedScores) ? savedScores : []
-    );
-
-} catch (error) {
-
-    renderLeaderboard([]);
+  for(let i=0;i<count;i++) {
+    sequence.push({
+      time: i*beatGap,
+      hit:false
+    });
+  }
+  return beatGap;
 }
 
-// INITIALIZE
+function drawTimeline() {
+  $("timeline").innerHTML = "";
+  sequence.forEach(()=>{
+    const beat = document.createElement("div");
+    beat.className = "beat";
+    $("timeline").appendChild(beat);
+  });
+}
 
-updateStats();
+function markBeat(index,missed=false) {
+  const beats = $("timeline").children;
+  if(beats[index]) {
+    beats[index].classList.add(missed ? "missed" : "done");
+  }
+}
 
+function wait(ms) {
+  return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+async function startGame() {
+  if(gameRunning) return;
+
+  if(mode === "mic") {
+    const ready = await setupAudio();
+    if(!ready) return;
+  } else {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if(!audioContext) audioContext = new AudioCtx();
+      if(audioContext.state === "suspended") await audioContext.resume();
+    } catch(e) {
+      console.error(e);
+    }
+  }
+
+  score=0;
+  combo=0;
+  lives=3;
+  level=1;
+  totalHits=0;
+  totalAttempts=0;
+  gameRunning=true;
+  lastInput=0;
+  $("startBtn").disabled=true;
+  $("startBtn").textContent="GAME IN PROGRESS";
+  $("tapBtn").style.display=mode==="tap" ? "block" : "none";
+  setStatus("GAME LIVE",true);
+  updateUI();
+  nextRound();
+}
+
+async function nextRound() {
+  if(!gameRunning) return;
+
+  if(lives<=0) {
+    endGame();
+    return;
+  }
+
+  listening=false;
+  $("tapBtn").disabled=true;
+
+  const gap = makeSequence();
+  drawTimeline();
+  currentRoundHits=0;
+  currentRoundAttempts=0;
+
+  setMessage("Listen to the rhythm.", "Get ready");
+  $("coreIcon").textContent="◉";
+
+  await wait(650);
+  if(!gameRunning) return;
+
+  setMessage("Remember the beats.", "Listen!");
+
+  const start = performance.now();
+
+  for(let i=0;i<sequence.length;i++) {
+    if(!gameRunning) return;
+    const beat = sequence[i];
+
+    const delay = Math.max(0,start+beat.time-performance.now());
+    await wait(delay);
+
+    if(!gameRunning) return;
+
+    tone(440,.12,"sine",.14);
+    pulse();
+    $("coreIcon").textContent="✦";
+    await wait(100);
+    $("coreIcon").textContent="◉";
+  }
+
+  const finalBeat = sequence[sequence.length-1].time;
+  responseStart = performance.now()+250;
+  responseEnd = responseStart + gap + settings[difficulty].tolerance;
+  roundDuration = responseEnd-responseStart;
+  listening=true;
+  $("tapBtn").disabled=false;
+
+  setMessage("Your turn!", "CLAP ON THE BEAT");
+  $("coreIcon").textContent="✦";
+
+  roundTimeout=setTimeout(()=>{
+    if(!gameRunning || !listening) return;
+    finishRound();
+  },Math.max(0,responseEnd-performance.now()));
+}
+
+function registerClap(now=performance.now()) {
+  if(!gameRunning || !listening) return;
+  if(now < responseStart || now > responseEnd) return;
+  if(now-lastInput < 180) return;
+
+  lastInput=now;
+
+  const elapsed = now-responseStart;
+  const gap = 60000/settings[difficulty].bpm;
+  const nearest = Math.round(elapsed/gap);
+  const target = nearest*gap;
+  const difference = Math.abs(elapsed-target);
+  const tolerance = settings[difficulty].tolerance;
+
+  if(nearest < 0 || nearest >= sequence.length) {
+    return;
+  }
+
+  if(sequence[nearest].hit) return;
+
+  totalAttempts++;
+  currentRoundAttempts++;
+
+  if(difference <= tolerance) {
+    sequence[nearest].hit=true;
+    totalHits++;
+    currentRoundHits++;
+    combo++;
+    const points = Math.max(50,Math.round(100*(1-difference/(tolerance*1.5))));
+    score += points + Math.min(combo*5,100);
+    markBeat(nearest);
+    tone(740,.09,"sine",.1);
+    pulse();
+    setMessage("Perfect rhythm!", "+"+points+" POINTS");
+  } else {
+    sequence[nearest].hit=true;
+    combo=0;
+    markBeat(nearest,true);
+    setMessage("A little off beat.", "Keep going!");
+  }
+
+  updateUI();
+}
+
+function finishRound() {
+  if(!gameRunning || !listening) return;
+
+  listening=false;
+  clearTimeout(roundTimeout);
+  $("tapBtn").disabled=true;
+
+  const missed = sequence.filter(beat=>!beat.hit).length;
+
+  if(missed>0) {
+    lives=Math.max(0,lives-missed);
+    combo=0;
+    sequence.forEach((beat,index)=>{
+      if(!beat.hit) markBeat(index,true);
+    });
+    setMessage("Missed "+missed+" beat(s).", "Stay focused!");
+    tone(180,.2,"sine",.1);
+  } else {
+    score+=50;
+    level++;
+    setMessage("Round complete!", "BONUS +50");
+    tone(620,.16,"sine",.12);
+  }
+
+  updateUI();
+
+  if(lives<=0) {
+    setTimeout(endGame,850);
+  } else {
+    setTimeout(nextRound,1200);
+  }
+}
+
+function endGame() {
+  gameRunning=false;
+  listening=false;
+  clearTimeout(roundTimeout);
+  $("tapBtn").style.display="none";
+  $("startBtn").disabled=false;
+  $("startBtn").textContent="PLAY AGAIN →";
+  setStatus("SESSION COMPLETE",false);
+  $("coreIcon").textContent="◉";
+
+  const accuracy = totalAttempts
+    ? Math.round(totalHits/totalAttempts*100)
+    : 0;
+
+  $("resultTitle").textContent = score>1000 ? "INCREDIBLE!" : "NICE TRY!";
+  $("resultText").textContent = score>1000
+    ? "Your rhythm skills are getting stronger."
+    : "Every great player starts somewhere. Try again!";
+  $("finalScore").textContent=score;
+  $("resultStats").textContent="Accuracy: "+accuracy+"%  ·  Level reached: "+level;
+
+  saveScore(score);
+  updateLeaderboard();
+  $("bestScore").textContent=getBestScore();
+  $("resultOverlay").classList.add("show");
+}
+
+function saveScore(value) {
+  let scores=[];
+  try {
+    scores=JSON.parse(localStorage.getItem("oneClapScores")||"[]");
+  } catch(e) { scores=[]; }
+
+  scores.push({
+    score:value,
+    date:new Date().toLocaleDateString()
+  });
+
+  scores.sort((a,b)=>b.score-a.score);
+  scores=scores.slice(0,5);
+
+  localStorage.setItem("oneClapScores",JSON.stringify(scores));
+}
+
+function getBestScore() {
+  try {
+    const scores=JSON.parse(localStorage.getItem("oneClapScores")||"[]");
+    return scores.length ? scores[0].score : 0;
+  } catch(e) { return 0; }
+}
+
+function updateLeaderboard() {
+  let scores=[];
+  try {
+    scores=JSON.parse(localStorage.getItem("oneClapScores")||"[]");
+  } catch(e) { scores=[]; }
+
+  $("leaderboardList").innerHTML="";
+
+  if(!scores.length) {
+    $("leaderboardList").innerHTML=
+      '<div class="leader-row"><span>No scores yet</span><b>—</b></div>';
+    return;
+  }
+
+  scores.forEach((item,index)=>{
+    const row=document.createElement("div");
+    row.className="leader-row";
+    row.innerHTML="<span>"+(index+1)+". "+item.date+"</span><b>"+item.score+"</b>";
+    $("leaderboardList").appendChild(row);
+  });
+}
+
+$("startBtn").addEventListener("click",startGame);
+
+$("tapBtn").addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  if(mode==="tap") registerClap(performance.now());
+});
+
+$("againBtn").addEventListener("click",()=>{
+  $("resultOverlay").classList.remove("show");
+  startGame();
+});
+
+updateLeaderboard();
+$("bestScore").textContent=getBestScore();
+updateUI();
 </script>
-
 </body>
 </html>
